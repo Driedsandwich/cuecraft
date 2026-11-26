@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "cues": [
+    {
+      "event_id": "door.knock",
+      "sound_file": "audio/impactWood_medium_001.mp3",
+      "category": "door_knock",
+      "caption_short": "Knocking ahead",
+      "caption_long": "Three sharp knocks from the {direction} door.",
+      "icon": "knock",
+      "duration_ms": 2500,
+      "direction_source": "game_coordinates",
+      "confirmed_by_author": true,
+      "confidence": 0.339
+    }
+  ]
+}

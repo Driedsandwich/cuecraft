@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "cues": [
+    {
+      "event_id": "door.knock",
+      "sound_file": "audio/impactWood_medium_001.mp3",
+      "category": "door_knock",
+      "caption_short": "<img src=x onerror=alert(1)>",
+      "caption_long": "<b>Knock</b> at the {direction} door.",
+      "icon": "knock",
+      "duration_ms": 3000,
+      "direction_source": "game_coordinates",
+      "confirmed_by_author": true,
+      "confidence": null
+    }
+  ]
+}

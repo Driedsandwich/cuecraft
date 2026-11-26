@@ -1,0 +1,61 @@
+{
+  "_about": "Fixed by the project owner before the build job (2026-11-27). Do not edit these fixtures or expectations; tests must read them as they are. The room requires the event door.knock. Loading applies validateManifest(manifest, ['door.knock']) from src/manifest.js. Issues with code unexpected_event_id do not reject the file: those cues are ignored and counted as unused. Any other issue, or a JSON parse failure, rejects the file and the room keeps the manifest it was using.",
+  "ok_edited_caption.json": {
+    "accept": true,
+    "visual_caption_short": "Knocking ahead",
+    "visual_caption_long_contains": "Three sharp knocks from the",
+    "direction_placeholder_replaced": true,
+    "duration_ms": 2500,
+    "unused_cues": 0
+  },
+  "ok_extra_event.json": {
+    "accept": true,
+    "visual_caption_short": "Someone knocks",
+    "unused_cues": 1
+  },
+  "ok_caption_html_text.json": {
+    "accept": true,
+    "visual_caption_short": "<img src=x onerror=alert(1)>",
+    "rendered_as_text": true,
+    "no_injected_elements": [
+      "img",
+      "b"
+    ]
+  },
+  "reject_missing_door_knock.json": {
+    "accept": false,
+    "issue_mentions": "door.knock",
+    "room_keeps_previous_manifest": true,
+    "expected_issue_codes_include": [
+      "missing_event_assignment"
+    ]
+  },
+  "reject_unconfirmed.json": {
+    "accept": false,
+    "room_keeps_previous_manifest": true,
+    "expected_issue_codes_include": [
+      "unconfirmed"
+    ]
+  },
+  "reject_duration_too_short.json": {
+    "accept": false,
+    "room_keeps_previous_manifest": true,
+    "expected_issue_codes_include": [
+      "schema"
+    ]
+  },
+  "reject_duplicate_door_knock.json": {
+    "accept": false,
+    "room_keeps_previous_manifest": true,
+    "expected_issue_codes_include": [
+      "duplicate_event_id"
+    ]
+  },
+  "reject_not_json.json": {
+    "accept": false,
+    "room_keeps_previous_manifest": true,
+    "expected_issue_codes_include": [
+      "parse"
+    ]
+  }
+}

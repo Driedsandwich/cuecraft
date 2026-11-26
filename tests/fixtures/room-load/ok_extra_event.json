@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "cues": [
+    {
+      "event_id": "door.knock",
+      "sound_file": "audio/impactWood_medium_001.mp3",
+      "category": "door_knock",
+      "caption_short": "Someone knocks",
+      "caption_long": "Three knocks at the {direction} door.",
+      "icon": "knock",
+      "duration_ms": 3000,
+      "direction_source": "game_coordinates",
+      "confirmed_by_author": true,
+      "confidence": null
+    },
+    {
+      "event_id": "player.footstep",
+      "sound_file": "audio/rpg-audio/footstep09.mp3",
+      "category": "footsteps",
+      "caption_short": "Footsteps",
+      "caption_long": "Footsteps nearby.",
+      "icon": "footsteps",
+      "duration_ms": 2000,
+      "direction_source": "none",
+      "confirmed_by_author": true,
+      "confidence": 0.439
+    }
+  ]
+}

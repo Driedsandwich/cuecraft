@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "cues": [
+    {
+      "event_id": "player.footstep",
+      "sound_file": "audio/rpg-audio/footstep09.mp3",
+      "category": "footsteps",
+      "caption_short": "Footsteps",
+      "caption_long": "Footsteps nearby.",
+      "icon": "footsteps",
+      "duration_ms": 2000,
+      "direction_source": "none",
+      "confirmed_by_author": true,
+      "confidence": 0.439
+    }
+  ]
+}
