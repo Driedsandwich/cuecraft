@@ -9,8 +9,19 @@ env.backends.onnx.wasm.wasmPaths = {
 };
 
 self.onmessage = async ({ data: { audio, candidates, options } }) => {
+  const nextReport = new Map();
+  const onProgress = ({ status, file, loaded }) => {
+    const model = /^onnx\/(audio|text)_model_quantized\.onnx$/.exec(file)?.[1];
+    if (status !== 'progress' || !model || !Number.isFinite(loaded) || loaded < (nextReport.get(model) ?? 0)) return;
+    nextReport.set(model, loaded + 1024 ** 2);
+    self.postMessage({ progress: { model, loaded } });
+  };
   try {
-    self.postMessage({ result: await classifyAudio(audio, candidates, options) });
+    const result = await classifyAudio(audio, candidates, options, {
+      onState: (state, reason) => self.postMessage({ model: { state, reason } }),
+      onProgress,
+    });
+    self.postMessage({ result });
   } catch (error) {
     self.postMessage({ error: error.message });
   }

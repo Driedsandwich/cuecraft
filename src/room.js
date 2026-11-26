@@ -1,7 +1,9 @@
 import roomManifest from '../data/room-manifest.json' with { type: 'json' };
+import roomManifestText from '../data/room-manifest.json?raw';
 import { downloadJson } from './download.js';
 import { validateManifest } from './manifest.js';
 import { directionFromCoordinates, DOORS, KNOCK_JITTER_MS, MIN_KNOCK_MS, TRIAL_MS, trialLog, trialResult } from './room-logic.js';
+import { sha256Hex } from './sha256.js';
 
 const EVENT_ID = 'door.knock';
 const PLAY_LABELS = { sound: 'Play with sound', silent: 'Play muted', visual: 'Play with cues' };
@@ -20,6 +22,9 @@ export function mountRoom() {
   const summary = room.querySelector('#trial-summary');
   const resultRows = [...room.querySelectorAll('[data-result]')];
   const exportTrials = room.querySelector('#export-trials');
+  const manifestFile = room.querySelector('#manifest-file');
+  const manifestSource = room.querySelector('#manifest-source');
+  const manifestFeedback = room.querySelector('#manifest-feedback');
 
   const validated = validateManifest(roomManifest, [EVENT_ID]);
   if (!validated.valid) {
@@ -29,18 +34,85 @@ export function mountRoom() {
     return;
   }
 
-  const [cue] = roomManifest.cues;
+  const [bundledCue] = roomManifest.cues;
+  const bundled = {
+    source: 'bundled', cue: bundledCue, bytes: new TextEncoder().encode(roomManifestText),
+  };
   const trials = [];
   const listener = { x: 0 };
+  const manifestHashes = new WeakMap();
+  let selectedManifest = bundled;
+  let loadRequest = 0;
   let active;
   let context;
   let knockBuffer;
+
+  function renderManifestSource() {
+    const label = ({ source, filename, unused }) => source === 'bundled' ? 'Bundled cues'
+      : `Loaded ${filename} · ${unused} unused ${unused === 1 ? 'cue' : 'cues'}`;
+    const playing = active?.manifest ?? selectedManifest;
+    manifestSource.textContent = playing === selectedManifest ? label(playing)
+      : `${label(playing)} · Next run: ${label(selectedManifest)}`;
+  }
+
+  function showManifestIssues(issues) {
+    manifestFeedback.replaceChildren();
+    manifestFeedback.removeAttribute('data-state');
+    if (!issues.length) return;
+    manifestFeedback.dataset.state = 'error';
+    const list = document.createElement('ul');
+    for (const { code, message } of issues) {
+      const row = document.createElement('li');
+      const issueCode = document.createElement('code');
+      issueCode.textContent = code;
+      row.append(issueCode, ` · ${message}`);
+      list.append(row);
+    }
+    manifestFeedback.append('Could not load cue manifest.', list);
+  }
+
+  async function loadManifest(file) {
+    const request = ++loadRequest;
+    let bytes;
+    let manifest;
+    try {
+      bytes = await file.arrayBuffer();
+      manifest = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    } catch (error) {
+      if (request === loadRequest) showManifestIssues([{ code: 'parse', message: error.message }]);
+      return;
+    }
+    if (request !== loadRequest) return;
+
+    const { issues } = validateManifest(manifest, [EVENT_ID]);
+    const blocking = issues.filter(({ code }) => code !== 'unexpected_event_id');
+    showManifestIssues(blocking);
+    if (blocking.length) return;
+
+    selectedManifest = {
+      source: 'loaded', filename: file.name, bytes,
+      cue: manifest.cues.find(cue => cue.event_id === EVENT_ID),
+      unused: issues.length,
+    };
+    renderManifestSource();
+  }
+
+  function manifestProvenance(manifest) {
+    if (!manifestHashes.has(manifest)) {
+      manifestHashes.set(manifest, sha256Hex(manifest.bytes).then(sha256 => ({ source: manifest.source, sha256 }))
+        .catch(error => {
+          manifestHashes.delete(manifest);
+          throw error;
+        }));
+    }
+    return manifestHashes.get(manifest);
+  }
 
   async function prepareSound() {
     context ??= new AudioContext();
     await context.resume();
     if (!knockBuffer) {
-      const asset = cue.sound_file.split('/').map(encodeURIComponent).join('/');
+      const asset = bundledCue.sound_file.split('/').map(encodeURIComponent).join('/');
       const response = await fetch(new URL(asset, document.baseURI));
       if (!response.ok) throw new Error('Could not load the knock effect.');
       knockBuffer = await context.decodeAudioData(await response.arrayBuffer());
@@ -74,11 +146,28 @@ export function mountRoom() {
     const direction = directionFromCoordinates(trial.door, listener);
     if (trial.mode === 'sound') trial.panner = playKnocks(direction.pan);
     if (trial.mode === 'visual') {
+      const { cue, source } = trial.manifest;
       const directional = cue.direction_source === 'game_coordinates';
-      const display = cue.caption_long.replaceAll('{direction}', directional ? direction.word : '');
-      const caption = directional ? display.replace(`the ${direction.word} door`, `door ${LETTERS[trial.door.id]}`) : display;
-      if (directional) doors.get(trial.door.id).dataset.cued = '';
-      cueOutput.textContent = directional ? `${direction.marker} ${caption}` : caption;
+      const substitute = caption => caption.replaceAll('{direction}', directional ? direction.word : '');
+      let caption = substitute(cue.caption_long);
+      if (directional) {
+        doors.get(trial.door.id).dataset.cued = cue.icon === 'knock' ? '' : cue.icon;
+        if (source === 'bundled') caption = caption.replace(`the ${direction.word} door`, `door ${LETTERS[trial.door.id]}`);
+        caption = `${direction.marker} ${caption}`;
+      }
+      if (source === 'loaded') {
+        const short = document.createElement('strong');
+        short.className = 'room-cue-short';
+        short.textContent = substitute(cue.caption_short);
+        cueOutput.append(short, ' ');
+      }
+      if (!directional || cue.icon !== 'knock') {
+        const icon = document.createElement('span');
+        icon.className = 'room-cue-icon';
+        icon.textContent = cue.icon;
+        cueOutput.append(icon, ' · ');
+      }
+      cueOutput.append(caption);
       trial.hideCue = setTimeout(clearCue, cue.duration_ms);
     }
   }
@@ -94,6 +183,7 @@ export function mountRoom() {
       clearInterval(trial.clock);
     }
     clearCue();
+    renderManifestSource();
     for (const button of doors.values()) button.disabled = true;
     return trial;
   }
@@ -128,7 +218,7 @@ export function mountRoom() {
   function finish(selectedDoor, now) {
     const trial = stopTrial();
     const result = trialResult(trial, selectedDoor, now);
-    trials.push(result);
+    trials.push({ ...result, manifest: trial.manifest });
     if (selectedDoor) doors.get(selectedDoor).dataset.picked = result.cleared ? 'correct' : 'wrong';
     status.textContent = {
       correct: 'Correct door.',
@@ -155,6 +245,7 @@ export function mountRoom() {
     restart.disabled = true;
     modes.disabled = true;
     const mode = selectedMode();
+    const manifest = selectedManifest;
     try {
       if (mode === 'sound') {
         status.textContent = 'Loading knock effect.';
@@ -171,11 +262,13 @@ export function mountRoom() {
     const trial = {
       mode,
       door: DOORS[Math.floor(Math.random() * DOORS.length)],
-      eventId: cue.event_id,
+      eventId: manifest.cue.event_id,
+      manifest,
       startedAt: performance.now(),
       cuedAt: null,
     };
     active = trial;
+    renderManifestSource();
     for (const button of doors.values()) button.disabled = false;
     restart.disabled = false;
     status.textContent = mode === 'silent' ? 'Wait a few seconds, then choose a door.'
@@ -208,5 +301,28 @@ export function mountRoom() {
     });
   }
 
-  exportTrials.addEventListener('click', () => downloadJson('cuecraft-trials.json', trialLog(trials)));
+  room.querySelector('#load-manifest').addEventListener('click', () => manifestFile.click());
+  manifestFile.addEventListener('change', () => {
+    const [file] = manifestFile.files;
+    manifestFile.value = '';
+    if (file) void loadManifest(file);
+  });
+  room.querySelector('#use-bundled-cues').addEventListener('click', () => {
+    loadRequest++;
+    selectedManifest = bundled;
+    showManifestIssues([]);
+    renderManifestSource();
+  });
+
+  exportTrials.addEventListener('click', async () => {
+    try {
+      const records = await Promise.all(trials.map(async trial => ({
+        ...trial, manifest: await manifestProvenance(trial.manifest),
+      })));
+      downloadJson('cuecraft-trials.json', trialLog(records));
+    } catch (error) {
+      manifestFeedback.dataset.state = 'error';
+      manifestFeedback.textContent = `Could not download trial log. ${error.message}`;
+    }
+  });
 }

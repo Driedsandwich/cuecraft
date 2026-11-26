@@ -18,7 +18,8 @@
     "test:browser": "node --test tests/browser.test.js",
     "evaluate": "node scripts/evaluate.js",
     "test:ui": "node --test tests/ui.test.js",
-    "test:static": "node --test tests/static.test.js"
+    "test:static": "node --test tests/static.test.js",
+    "test:room-load": "node --test tests/room-load.test.js"
   },
   "dependencies": {
     "@huggingface/transformers": "3.8.1",

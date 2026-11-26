@@ -96,6 +96,13 @@
           <p id="room-status" class="room-status" role="status">Start: press Play muted</p>
           <div class="room-timer"><span class="clock-icon" aria-hidden="true"></span><output id="time-left" aria-label="Time left" aria-live="off">15 s</output></div>
         </div>
+        <div class="room-manifest-controls">
+          <button id="load-manifest" class="button secondary" type="button">Load cue manifest</button>
+          <input id="manifest-file" type="file" accept=".json,application/json" aria-label="Load cue manifest" hidden>
+          <button id="use-bundled-cues" class="button secondary" type="button">Use bundled cues</button>
+          <p id="manifest-source" class="field-help" role="status">Bundled cues</p>
+        </div>
+        <div id="manifest-feedback" class="feedback" role="status"></div>
         <section class="results" aria-labelledby="results-title">
           <div class="results-heading">
             <h2 id="results-title">Playtest results</h2>
@@ -121,6 +128,11 @@
             <button id="classify" class="button primary" type="submit">Classify in browser</button>
           </form>
           <p id="classification-status" role="status" class="feedback"></p>
+          <div id="model-load" hidden>
+            <p id="model-status" role="status" class="feedback"></p>
+            <ul id="model-progress" class="field-help" hidden></ul>
+            <button id="retry-model" class="button secondary" type="button" hidden>Retry</button>
+          </div>
         </section>
 
         <section class="panel library" aria-labelledby="library-title">

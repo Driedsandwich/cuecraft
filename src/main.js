@@ -21,6 +21,10 @@ const eventIdField = element('event-id');
 const confirmedList = element('confirmed-cues');
 const exportStatus = element('export-status');
 const classificationStatus = element('classification-status');
+const modelLoad = element('model-load');
+const modelStatus = element('model-status');
+const modelProgress = element('model-progress');
+const retryModel = element('retry-model');
 const requiredEvents = element('required-events');
 const confirmedCues = new Map();
 const templates = templatesFor(catalog);
@@ -53,6 +57,7 @@ let selectedCueEvent;
 let pendingEvent = '';
 let worker;
 let busy = false;
+let retryClassification;
 
 function statusChip(state) {
   const [mark, label] = stateLabels[state];
@@ -275,18 +280,58 @@ function showView() {
   if (hash === 'add-sound') effect.focus({ preventScroll: true });
 }
 
+function showModelState(state, reason) {
+  modelLoad.hidden = false;
+  modelStatus.dataset.state = state;
+  modelProgress.replaceChildren();
+  modelProgress.hidden = true;
+  retryModel.hidden = state !== 'error';
+  modelStatus.textContent = {
+    loading: 'Loading ONNX Runtime (~22 MB) from jsDelivr and model weights (~161 MB) from Hugging Face.',
+    ready: 'Model ready.',
+    error: `Model load failed. ${reason || 'Check your connection and retry.'}`,
+  }[state];
+}
+
+function showModelProgress({ model, loaded }) {
+  if (modelStatus.dataset.state !== 'loading') return;
+  let row = modelProgress.querySelector(`[data-model="${model}"]`);
+  if (!row) {
+    row = document.createElement('li');
+    row.dataset.model = model;
+    modelProgress.append(row);
+  }
+  row.textContent = `${model === 'audio' ? 'Audio' : 'Text'} weights · ${loaded.toLocaleString('en-US')} bytes read`;
+  modelProgress.hidden = false;
+}
+
 function classifyInWorker(audio) {
-  worker ??= new Worker(new URL('./classification-worker.js', import.meta.url), { type: 'module' });
   return new Promise((resolve, reject) => {
-    // ONNX Runtime can retain a failed initialization until the worker is restarted.
-    const fail = message => {
-      worker.terminate();
+    const resetWorker = () => {
+      worker?.terminate();
       worker = undefined;
+    };
+    const startupFailed = message => {
+      resetWorker();
+      showModelState('error', message);
       reject(new Error(message));
     };
-    worker.onmessage = ({ data: { result, error } }) => error ? fail(error) : resolve(result);
-    worker.onerror = ({ message }) => fail(message || 'The browser classifier worker could not start.');
-    worker.postMessage({ audio, candidates: catalog }, [audio.buffer]);
+    try {
+      worker ??= new Worker(new URL('./classification-worker.js', import.meta.url), { type: 'module' });
+      worker.onmessage = ({ data: { result, error, model, progress } }) => {
+        if (model) showModelState(model.state, model.reason);
+        else if (progress) showModelProgress(progress);
+        else if (error) {
+          // ONNX Runtime can retain a failed initialization until the worker is restarted.
+          if (modelStatus.dataset.state === 'error') resetWorker();
+          reject(new Error(error));
+        } else resolve(result);
+      };
+      worker.onerror = ({ message }) => startupFailed(message || 'The browser classifier worker could not start.');
+      worker.postMessage({ audio, candidates: catalog }, [audio.buffer]);
+    } catch (error) {
+      startupFailed(error.message);
+    }
   });
 }
 
@@ -329,7 +374,7 @@ async function classify(sound, readAudio) {
   delete sound.result;
   delete sound.drafts;
   selectSound(sound);
-  const controls = [effect, licensedEffect, element('classify'), element('classify-sample')];
+  const controls = [effect, licensedEffect, element('classify'), element('classify-sample'), retryModel];
   for (const control of controls) control.disabled = true;
   classificationStatus.removeAttribute('data-state');
   classificationStatus.textContent = 'Preparing audio and running CLAP. The first run downloads the AI model and runtime.';
@@ -339,6 +384,7 @@ async function classify(sound, readAudio) {
     if (decoded.length > SAMPLE_RATE * MAX_SECONDS) throw new Error('Use a single effect up to 10 seconds long.');
     if (sound.file && !sound.preview) sound.preview = URL.createObjectURL(sound.file);
     reading = false;
+    retryClassification = () => classify(sound, readAudio);
     sound.result = await classifyInWorker(monoSamples(decoded));
     ({ drafts: sound.drafts } = makeDrafts(sound.id, sound.result, templates));
     if (sound.result.category === 'unknown') {
@@ -363,6 +409,8 @@ async function classify(sound, readAudio) {
     renderDetails();
   }
 }
+
+retryModel.addEventListener('click', () => retryClassification?.());
 
 effect.addEventListener('change', () => {
   licensedEffect.checked = false;

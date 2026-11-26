@@ -21,7 +21,7 @@ Use the **Palette** switcher at the lower right to try 1 (Doorway amber, the def
 
 CueCraft keeps authoring and playtest state for the current page session. Download the manifest and trial log before refreshing or closing the tab.
 
-The first classification fetches roughly 161 MB of public quantized CLAP weights and 22 MB of ONNX Runtime files. The browser then runs inference in a Web Worker. The page sends no audio to the model host and uses no API key. The browser and the local Node tools keep the submitted clip in memory during use. They do not record it or store it on disk. The manifests contain asset paths and display data.
+The first classification fetches roughly 161 MB of public quantized CLAP weights and 22 MB of ONNX Runtime files. The browser then runs inference in a Web Worker. Sounds shows loading with the download sources and any measured weight bytes, followed by model readiness or the reason loading failed. After a load failure, **Retry** starts a fresh worker and classifies the same sound. The page sends no audio to the model host and uses no API key. The browser and the local Node tools keep the submitted clip in memory during use. They do not record it or store it on disk. The manifests contain asset paths and display data.
 
 To build and serve the production app locally, use these commands and open the URL that Vite prints.
 
@@ -82,7 +82,9 @@ A local MCP host can launch `node /absolute/path/to/cuecraft/src/mcp.js` on stdi
 
 ## Compare the room modes
 
-Choose a mode and run several trials. A door and onset between 1 and 2.5 seconds are selected for each trial. In sound mode the effect plays three times and pans toward the source. The visual mode reads the bundled [room manifest](data/room-manifest.json), substitutes the direction computed from the coordinates, and shows an arrow with a caption, the door letter and a knock icon on the corresponding door. The silent mode presents the same room and timer.
+Choose a mode and run several trials. A door and onset between 1 and 2.5 seconds are selected for each trial. In sound mode the effect plays three times and pans toward the source. The visual mode reads the bundled [room manifest](data/room-manifest.json) by default, substitutes the direction computed from the coordinates, and shows an arrow with a caption, the door letter and a knock icon on the corresponding door. The silent mode presents the same room and timer.
+
+Choose **Load cue manifest** to try an exported JSON file's `door.knock` cue in the next visual run, or **Use bundled cues** to restore the default. Playtest shows the active manifest, counts unused cues, and keeps the previous manifest if validation fails. Each downloaded trial records the manifest's source and the SHA-256 of its original bytes.
 
 The trial ends when you choose a door or at 15 seconds. **Restart** discards an unfinished attempt and starts a fresh run in the selected mode. The on-screen results show found and missed counts with the number of completed runs in each mode. The downloaded JSON records the mode, expected and selected door, outcome, elapsed time, cue onset and response time when available. Per-mode totals count correct choices as clears and all other outcomes as misses. The separate `wrong_door`, `before_cue` and `timeout` counts show what happened. A miss is a gameplay measure. The record cannot establish whether someone perceived a cue.
 
@@ -100,6 +102,7 @@ npx playwright install chromium --only-shell
 npm run test:browser
 npm run test:ui
 npm run test:static
+npm run test:room-load
 ```
 
 The evaluator writes `evaluation/results.json` by default. To keep the included measurement and write a new file, run `npm run evaluate -- /absolute/path/to/results.json`. The browser test runs the built app, classifies one bundled clip and checks the author export. It also verifies all three room modes and downloads the recorded trials. If Chromium is already installed, set `CUECRAFT_CHROMIUM` to its executable. The [browser run](verification/browser.json) and [scripted room trials](verification/room-trials.json) are included.

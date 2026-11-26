@@ -128,3 +128,18 @@ Started at 2026-11-26 20:58 JST from snapshot `3616ff9`.
 | 21:14 | Verified the source handoff contains no installed dependencies, downloaded weights or caches. The 10 files in dist total 1,178,167 bytes. Extensions are .css, .html, .js, .mp3, .txt and .webp. The largest file is assets/classification-worker-42qOChhq.js at 826,288 bytes, below 8 MiB. |
 
 Run `npm run build && node --test tests/notices.test.js` to repeat the lockfile and notice checks.
+
+## Playtest manifest import and model loading
+
+Started at 2026-11-27 00:32:06 JST from snapshot `e383c8d`.
+
+| Time (JST) | Result |
+| --- | --- |
+| 00:32 | Verified the fixture checksums and built the baseline third-party notice with the locked dependencies. |
+| 00:36 | Added Playtest import and reset controls, literal captions, unused cue counts, validation feedback, and per-trial provenance. Added model loading, ready, failure and Retry states with measured weight bytes. |
+| 00:40 | Passed all eight fixed room-load cases on Chromium. WebKit 26.5 launched with the staged runtime libraries and software EGL. |
+| 00:43 | Rebuilt `dist/` and passed the third-party notice suite. The notice contents match the baseline apart from the generated JavaScript filenames. |
+| 00:44 | Matched both browser SHA-256 paths against Node for 14 input sizes. Passed the core, Node model, transports and production browser suites. |
+| 00:44 | Passed the new browser suite with 11 tests, including edited cue export and import, all fixed fixtures, and a blocked jsDelivr runtime followed by Retry and real inference. |
+| 00:44 | Passed the static suite on Chromium 149 and WebKit 26.5, both from a deep HTTP path. |
+| 00:45 | Passed the responsive UI suite at 1440, 900 and 390 px. The build has 10 files totaling 1,185,214 bytes. Its largest file is `assets/classification-worker-tUJw8f3w.js` at 826,732 bytes. |

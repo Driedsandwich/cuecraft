@@ -28,20 +28,23 @@ if (isNode) {
 }
 
 let modelPromise;
-function loadModels() {
-  modelPromise ??= Promise.all([
-    AutoProcessor.from_pretrained(MODEL, { revision: REVISION }),
-    AutoTokenizer.from_pretrained(MODEL, { revision: REVISION }),
-    ClapAudioModelWithProjection.from_pretrained(MODEL, {
-      revision: REVISION, dtype: DTYPE,
-    }),
-    ClapTextModelWithProjection.from_pretrained(MODEL, {
-      revision: REVISION, dtype: DTYPE,
-    }),
-  ]).catch(error => {
+function loadModels(onState, onProgress) {
+  if (modelPromise) return modelPromise;
+  onState?.('loading');
+  const options = { revision: REVISION, progress_callback: onProgress };
+  modelPromise = Promise.all([
+    AutoProcessor.from_pretrained(MODEL, options),
+    AutoTokenizer.from_pretrained(MODEL, options),
+    ClapAudioModelWithProjection.from_pretrained(MODEL, { ...options, dtype: DTYPE }),
+    ClapTextModelWithProjection.from_pretrained(MODEL, { ...options, dtype: DTYPE }),
+  ]).then(models => {
+    onState?.('ready');
+    return models;
+  }).catch(error => {
     modelPromise = undefined;
     if (isNode) throw error;
     const message = 'AI model files could not be loaded. Check your connection and try again.';
+    onState?.('error', error.message);
     console.error(message, error);
     throw new Error(message, { cause: error });
   });
@@ -154,7 +157,7 @@ export function decideClassification(top3, options) {
  * Classify a short 48 kHz mono effect. Node and the browser call this same
  * function. Each candidate supplies a category ID and exactly three prompts.
  */
-export async function classifyAudio(audio, candidates, options = {}) {
+export async function classifyAudio(audio, candidates, options = {}, { onState, onProgress } = {}) {
   validateCandidates(candidates);
   const thresholds = classificationOptions(options);
   if (!(audio instanceof Float32Array) || audio.length === 0
@@ -164,7 +167,7 @@ export async function classifyAudio(audio, candidates, options = {}) {
   }
   if (audio.every(sample => sample === 0)) throw new TypeError('The audio is silent.');
 
-  const [processor, tokenizer, audioModel, textModel] = await loadModels();
+  const [processor, tokenizer, audioModel, textModel] = await loadModels(onState, onProgress);
   const vectors = await candidateVectors(tokenizer, textModel, candidates);
   const inputs = await processor(audio);
   let audioVector;
