@@ -108,3 +108,23 @@ Started at 2026-11-26 18:47 JST.
 The run details include the footstep provenance, browser scores and static file digests. [Publication verification](verification/publication-prep.json)
 
 Safari playback on physical iPhone and Mac hardware remains unverified.
+
+## Third-party distribution notices
+
+Started at 2026-11-26 20:58 JST from snapshot `3616ff9`.
+
+| Time (JST) | Result |
+| --- | --- |
+| 20:59 | Installed the locked dependencies with the optional CUDA download skipped. Captured the main and worker Rollup module lists. |
+| 21:01 | Confirmed the prebundled code against the published source maps and upstream notices. The Jinja source matches the 0.5.3 npm artifact byte for byte. The CueCraft lock installs 0.5.13 separately. ONNX Runtime Web also embeds ONNX Runtime Common and TensorFlow.js-derived WebGPU code. The original TensorFlow.js version is unverified. |
+| 21:03 | Built `dist/THIRD_PARTY_NOTICES.txt` from the production chunks, added the footer link and one README line, and passed both notice checks. The worker, main JavaScript, stylesheet, image and audio files matched the baseline byte for byte. |
+| 21:03 | Passed core (4), transports (2), Node model (1), production Chromium browser (2) and Chromium static (1), including deep-path inference and CDN recovery. |
+| 21:04 | Passed the Chromium UI suite at 1440, 900 and 390 px (4 tests including the parent test). |
+| 21:06 | Passed the Vite development Chromium browser suite (2). Opened the production footer link on HTTP at `/a/b/c/THIRD_PARTY_NOTICES.txt` at 1440, 900 and 390 px and verified one link, HTTP 200 and no horizontal overflow at each width. |
+| 21:10 | Matched the esbuild helpers remaining in the ONNX Runtime Web JavaScript to upstream helper source and included the MIT license. The exact upstream esbuild build version is unverified. |
+| 21:12 | Repeated the Chromium static suite with the final notice bytes. Confirmed the watch build retains the main and worker entries after an HTML rebuild. |
+| 21:13 | Installed the lockfile in a clean copy of the handoff, rebuilt, passed the notice tests and matched the delivered dist byte for byte. |
+| 21:14 | WebKit 26.5 was installed and launched with local libraries. Page initialization did not complete within the test environment, so the WebKit playback and inference results are unverified. |
+| 21:14 | Verified the source handoff contains no installed dependencies, downloaded weights or caches. The 10 files in dist total 1,178,167 bytes. Extensions are .css, .html, .js, .mp3, .txt and .webp. The largest file is assets/classification-worker-42qOChhq.js at 826,288 bytes, below 8 MiB. |
+
+Run `npm run build && node --test tests/notices.test.js` to repeat the lockfile and notice checks.

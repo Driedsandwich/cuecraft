@@ -111,6 +111,7 @@ The static distribution test uses Python 3's `http.server` under `/a/b/c/` and c
 ## Assets, dependencies and limits
 
 Browser classification requires access to the jsDelivr CDN and public Hugging Face model downloads. CueCraft processes the audio locally without uploading it.
+The production build includes [third-party notices](dist/THIRD_PARTY_NOTICES.txt) for the shipped code and sound assets and identifies the runtime downloads.
 
 CueCraft uses the quantized ONNX conversion `Xenova/clap-htsat-unfused`. The conversion's README declares `base_model: laion/clap-htsat-unfused`, and the original Hugging Face model card declares `license: apache-2.0`. [Pinned Xenova README](https://huggingface.co/Xenova/clap-htsat-unfused/blob/c28f2883575e590e04d3146ff0713c2448d691ba/README.md) · [LAION model card](https://huggingface.co/laion/clap-htsat-unfused)
 
