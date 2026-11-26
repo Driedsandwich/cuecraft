@@ -143,3 +143,19 @@ Started at 2026-11-27 00:32:06 JST from snapshot `e383c8d`.
 | 00:44 | Passed the new browser suite with 11 tests, including edited cue export and import, all fixed fixtures, and a blocked jsDelivr runtime followed by Retry and real inference. |
 | 00:44 | Passed the static suite on Chromium 149 and WebKit 26.5, both from a deep HTTP path. |
 | 00:45 | Passed the responsive UI suite at 1440, 900 and 390 px. The build has 10 files totaling 1,185,214 bytes. Its largest file is `assets/classification-worker-tUJw8f3w.js` at 826,732 bytes. |
+
+## Two cue authoring and room-load round trip
+
+Started at 2026-11-27 05:28:37 JST from the attached repository snapshot.
+
+| Time (JST) | Result |
+| --- | --- |
+| 05:28 | Verified all eight supplied room-load fixtures and their `SHA256SUMS`. |
+| 05:32 | Installed the lockfile dependencies and built the production distribution for browser and notices checks. |
+| 05:34 | Added the Sounds → Events → Playtest browser round trip, candidate ranking evidence, WebKit engine selection, and JSON/provenance checks. |
+| 05:35 | Passed `npm run test:room-load` on Chromium, including all eight fixed room-load fixture cases and the two-cue authoring round trip (12 tests, 0 failures, 0 skipped). The ranking log records footsteps 0.436 / door_knock 0.324 / explosion 0.262 for footstep09.mp3, and door_knock 0.339 / ui_click 0.199 / explosion 0.190 for impactWood_medium_001.mp3. The exported manifest SHA-256 is `0b5d5fef6a1e0cfb3167eb3c2c50b14a27d6fd29c789b704a886a13ce4f6532c`. |
+| 05:50 | Installed WebKit 26.5 and staged its missing runtime libraries under the temporary work directory. WebKit test processes launched, but their pages did not respond before the test timeout; the added round trip did not complete and did not produce a classification ranking. |
+| 06:01 | Re-ran Node model and transports sequentially after the first concurrent attempt read the still-downloading text model. Both then passed; the completed model matched the Hugging Face revision SHA-256. |
+| 06:04 | Passed core (4), Node model (1), transports (2), Chromium browser (2), responsive UI (4), static Chromium (1), room-load (12), and third-party notices (2). |
+| 06:09 | Ran the static suite with `CUECRAFT_TEST_WEBKIT=1`: Chromium passed; WebKit was not skipped, but its test timed out after 200 seconds while the WebKit page remained unresponsive (1 passed, 1 cancelled, 0 skipped). The test log has no last-operation trace. WebKit import/playtest using the Chromium-exported manifest remains unverified because the round trip did not complete. |
+| 06:10 | Rechecked the room-load fixture SHA-256 manifest. No application source files were changed. |

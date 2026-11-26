@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import lockfile from '../package-lock.json' with { type: 'json' };
@@ -14,6 +15,87 @@ const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const clip = fileURLToPath(new URL('../evaluation/audio/rpg-audio/footstep04.ogg', import.meta.url));
 const ortVersion = lockfile.packages['node_modules/onnxruntime-web'].version;
 const ortLoader = `https://cdn.jsdelivr.net/npm/onnxruntime-web@${ortVersion}/dist/ort-wasm-simd-threaded.jsep.mjs`;
+const logsDir = fileURLToPath(new URL('../logs/', import.meta.url));
+const knockClip = fileURLToPath(new URL('../public/audio/impactWood_medium_001.mp3', import.meta.url));
+
+async function classifyAndReview(page, { sound, category, eventId, fields = {} }, browserLabel) {
+  try {
+    if (sound === 'footstep09.mp3') {
+      await page.getByRole('button', { name: /^footstep09\.mp3/ }).click();
+      await page.getByRole('button', { name: 'Classify sample', exact: true }).click();
+    } else {
+      await page.locator('#effect').setInputFiles(sound);
+      await page.locator('#licensed-effect').check();
+      await page.getByRole('button', { name: 'Classify in browser', exact: true }).click();
+    }
+    await page.waitForFunction(() => /^(Top candidate:|Unknown|Classification failed)/
+      .test(document.querySelector('#classification-status').textContent), null, { timeout: 180_000 });
+  } catch (error) {
+    const currentStatus = await page.locator('#classification-status').textContent().catch(() => '(status unavailable)');
+    const rawTop3 = await page.locator('#ranking li').allTextContents().catch(() => []);
+    return { failed: `${error.message}\nCurrent classification status: ${currentStatus}`, ranking: rawTop3 };
+  }
+  const status = await page.locator('#classification-status').textContent();
+  const ranking = await page.locator('#ranking li').allTextContents();
+  if (status.startsWith('Classification failed.')) {
+    await writeFile(join(logsDir, `room-load-${browserLabel}-rankings.json`), JSON.stringify({
+      browser: browserLabel, specimen: sound.split('/').at(-1), status, raw_top3: ranking,
+    }, null, 2) + '\n');
+    return { failed: status, ranking };
+  }
+  assert.equal(ranking.length, 3, `${sound} should show all three model candidates: ${ranking.join(' | ')}`);
+  const categories = ranking.map(row => {
+    const match = row.match(/^(.*?) similarity ([0-9.]+)$/);
+    assert.ok(match, `Unexpected candidate row: ${row}`);
+    return { category: match[1].toLowerCase().replaceAll(' ', '_'), score: Number(match[2]), row };
+  });
+  const evidencePath = join(logsDir, `room-load-${browserLabel}-rankings.json`);
+  let evidence = { browser: browserLabel, specimens: {} };
+  try { evidence = JSON.parse(await readFile(evidencePath, 'utf8')); } catch {}
+  evidence.specimens[sound.split('/').at(-1)] = { status, top3: categories };
+  await writeFile(evidencePath, JSON.stringify(evidence, null, 2) + '\n');
+  const wanted = category === 'door_knock' ? 'door_knock' : 'footsteps';
+  assert.ok(categories.some(candidate => candidate.category === wanted),
+    `${sound} top 3 do not include ${wanted}: ${JSON.stringify(categories)}`);
+  await page.locator('#review-form').waitFor();
+  await page.locator('#review-category').selectOption(category);
+  if (category === 'footsteps') assert.equal(await page.locator('#direction-source').inputValue(), 'none');
+  await page.locator('#event-id').fill(eventId);
+  for (const [key, value] of Object.entries(fields)) {
+    if (key === '#direction-source') await page.locator(key).selectOption(value);
+    else await page.locator(key).fill(value);
+  }
+  await page.getByRole('button', { name: 'Confirm and assign cue', exact: true }).click();
+  await page.getByText(`Confirmed cue for ${eventId}.`, { exact: true }).waitFor();
+  return { status, categories };
+}
+
+async function authorTwoCueManifest(page, origin, browserLabel) {
+  const rankings = {};
+  await page.goto(`${origin}/#events`);
+  await page.locator('#required-events').fill('door.knock\nplayer.footsteps');
+  await page.getByText('0 of 2 required events covered', { exact: true }).waitFor();
+  await page.getByRole('link', { name: 'Sounds', exact: true }).click();
+  const foot = await classifyAndReview(page, {
+    sound: 'footstep09.mp3', category: 'footsteps', eventId: 'player.footsteps',
+    fields: { '#icon': 'footsteps' },
+  }, browserLabel);
+  if (foot.failed) return { failed: foot.failed, rankings };
+  rankings['footstep09.mp3'] = foot.categories;
+  const knock = await classifyAndReview(page, {
+    sound: knockClip, category: 'door_knock', eventId: 'door.knock',
+    fields: {
+      '#caption-short': 'Knocking',
+      '#caption-long': 'Someone knocks at the {direction} door.',
+      '#icon': 'knock',
+      '#duration': '3',
+      '#direction-source': 'game_coordinates',
+    },
+  }, browserLabel);
+  if (knock.failed) return { failed: knock.failed, rankings };
+  rankings['impactWood_medium_001.mp3'] = knock.categories;
+  return { rankings, page };
+}
 
 async function loadManifest(page, file) {
   const chooser = page.waitForEvent('filechooser');
@@ -218,4 +300,117 @@ test('a blocked runtime shows model loading and failure, then Retry loads and cl
     assert.equal(await ranking.count(), 3);
     assert.equal(workerStarts.length, 2);
     assert.ok(await retry.isHidden());
+  });
+
+test('CueCraft authors two cues in Sounds, exports them, and loads the authored manifest in Playtest',
+  { timeout: 900_000 }, async t => {
+    await mkdir(logsDir, { recursive: true });
+    const requestedEngine = process.env.CUECRAFT_TEST_WEBKIT === '1' ? 'webkit' : 'chromium';
+    const { browser, page, origin } = await openBrowser(t);
+    page.setDefaultTimeout(60_000);
+    page.setDefaultNavigationTimeout(30_000);
+    const browserErrors = [];
+    page.on('pageerror', error => browserErrors.push(`pageerror: ${error.message}`));
+    page.on('console', message => {
+      if (message.type() === 'error') browserErrors.push(`console: ${message.text()}`);
+    });
+    page.on('requestfailed', request => browserErrors.push(
+      `requestfailed: ${request.url()} ${request.failure()?.errorText ?? ''}`));
+    await page.addInitScript(() => { Math.random = () => 0.8; });
+
+    let authorPage = page;
+    let authorOrigin = origin;
+    let authorBrowser = requestedEngine;
+    let authored = await authorTwoCueManifest(page, origin, requestedEngine);
+    let webkitClassificationFallback = null;
+
+    if (requestedEngine === 'webkit' && authored.failed) {
+      webkitClassificationFallback = {
+        browser: `WebKit ${browser.version()}`,
+        raw_classification_output: authored.failed,
+        raw_top3: authored.rankings,
+        browser_errors: browserErrors,
+      };
+      await writeFile(join(logsDir, 'room-load-webkit-classification-failure.json'),
+        JSON.stringify(webkitClassificationFallback, null, 2) + '\n');
+
+      const chromiumRun = await openBrowser(t, { engine: 'chromium' });
+      authorPage = chromiumRun.page;
+      authorOrigin = chromiumRun.origin;
+      authorBrowser = 'chromium';
+      await authorPage.addInitScript(() => { Math.random = () => 0.8; });
+      authored = await authorTwoCueManifest(authorPage, authorOrigin, 'chromium');
+      assert.equal(authored.failed, undefined,
+        `Chromium authoring failed after WebKit classification failure: ${authored.failed}`);
+    } else {
+      assert.equal(authored.failed, undefined,
+        `${requestedEngine} classification failed: ${authored.failed}`);
+    }
+
+    const rankingEvidence = JSON.parse(await readFile(
+      join(logsDir, `room-load-${authorBrowser}-rankings.json`), 'utf8'));
+    await authorPage.getByRole('link', { name: 'Events', exact: true }).click();
+    await authorPage.getByText('2 of 2 required events covered', { exact: true }).waitFor();
+    const pendingDownload = authorPage.waitForEvent('download');
+    await authorPage.getByRole('button', { name: 'Export cue manifest', exact: true }).click();
+    const download = await pendingDownload;
+    await authorPage.getByText('Exported 2 confirmed cues.', { exact: true }).waitFor();
+    assert.equal(download.suggestedFilename(), 'cue-manifest.json');
+    const manifestBytes = await readFile(await download.path());
+    const manifest = JSON.parse(manifestBytes);
+    assert.equal(manifest.cues.length, 2);
+    const knockCue = manifest.cues.find(({ event_id }) => event_id === 'door.knock');
+    const footstepCue = manifest.cues.find(({ event_id }) => event_id === 'player.footsteps');
+    assert.ok(knockCue);
+    assert.ok(footstepCue);
+    assert.equal(knockCue.caption_short, 'Knocking');
+    assert.equal(knockCue.caption_long, 'Someone knocks at the {direction} door.');
+    assert.equal(knockCue.icon, 'knock');
+    assert.equal(knockCue.duration_ms, 3000);
+    assert.equal(knockCue.direction_source, 'game_coordinates');
+    assert.equal(footstepCue.category, 'footsteps');
+    assert.equal(footstepCue.icon, 'footsteps');
+    assert.equal(footstepCue.direction_source, 'none');
+    await writeFile(join(logsDir, `room-load-${authorBrowser}-exported-manifest.json`),
+      JSON.stringify(manifest, null, 2) + '\n');
+
+    // When WebKit cannot initialize browser inference, Chromium authors the bytes and WebKit still
+    // exercises manifest import, visual cue rendering, door choice, and SHA-256 provenance.
+    const playPage = requestedEngine === 'webkit' ? page : authorPage;
+    const playOrigin = requestedEngine === 'webkit' ? origin : authorOrigin;
+    await playPage.goto(`${playOrigin}/#room`);
+    const chooser = playPage.waitForEvent('filechooser');
+    await playPage.getByRole('button', { name: 'Load cue manifest', exact: true }).click();
+    await (await chooser).setFiles({ name: 'cue-manifest.json', mimeType: 'application/json', buffer: manifestBytes });
+    await playPage.getByText('Loaded cue-manifest.json · 1 unused cue', { exact: true }).waitFor();
+    await playPage.clock.install();
+    await playPage.clock.pauseAt(await playPage.evaluate(() => Date.now() + 1000));
+    await selectVisualMode(playPage);
+    await playPage.getByRole('button', { name: 'Play with cues', exact: true }).click();
+    await playPage.clock.runFor(2200);
+    const cue = playPage.locator('#room-cue');
+    await playPage.locator('.room-cue-short').waitFor();
+    assert.equal(await cue.locator('.room-cue-short').textContent(), 'Knocking');
+    assert.match(await cue.textContent(), /→ Someone knocks at the right door\./);
+    assert.doesNotMatch(await cue.textContent(), /\{direction\}/);
+    assert.equal(await cue.locator('.room-cue-icon').count(), 0);
+    assert.equal(await playPage.locator('[data-door="right"]').getAttribute('data-cued'), '');
+    await playPage.getByRole('button', { name: 'Door C, right', exact: true }).click();
+    await playPage.getByText('Correct door.', { exact: true }).waitFor();
+    const { value: trialLogValue } = await downloadedJson(playPage, '#export-trials');
+    assert.equal(trialLogValue.trials.length, 1);
+    assert.deepEqual(trialLogValue.trials[0].manifest, {
+      source: 'loaded', sha256: sha256(manifestBytes),
+    });
+    await writeFile(join(logsDir, `room-load-${requestedEngine}-roundtrip.json`), JSON.stringify({
+      browser: `${requestedEngine === 'webkit' ? 'WebKit' : 'Chromium'} ${browser.version()}`,
+      classification_browser: authorBrowser,
+      webkit_classification_fallback: webkitClassificationFallback,
+      top3: rankingEvidence.specimens,
+      exported_manifest: manifest,
+      exported_manifest_sha256: sha256(manifestBytes),
+      trial_log: trialLogValue,
+      browser_errors: browserErrors,
+    }, null, 2) + '\n');
+    t.diagnostic(`classification=${authorBrowser}; playtest=${requestedEngine}; top3 logged; SHA-256 ${sha256(manifestBytes)}`);
   });

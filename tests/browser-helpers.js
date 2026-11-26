@@ -1,8 +1,8 @@
 import { readFile } from 'node:fs/promises';
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 import { createServer, preview } from 'vite';
 
-export async function openBrowser(t, { base = '/' } = {}) {
+export async function openBrowser(t, { base = '/', engine } = {}) {
   const listen = { host: '127.0.0.1', port: 0, strictPort: true };
   const dev = process.env.CUECRAFT_TEST_DEV === '1';
   let server;
@@ -24,8 +24,13 @@ export async function openBrowser(t, { base = '/' } = {}) {
   } else {
     server = await preview({ base, preview: listen });
   }
-  browser = await chromium.launch({
-    executablePath: process.env.CUECRAFT_CHROMIUM || undefined,
+  const selectedEngine = engine ?? (process.env.CUECRAFT_TEST_WEBKIT === '1' ? 'webkit' : 'chromium');
+  browser = await (selectedEngine === 'webkit' ? webkit : chromium).launch({
+    headless: selectedEngine === 'webkit' && process.env.CUECRAFT_TEST_WEBKIT_HEADLESS === '0' ? false : true,
+    executablePath: selectedEngine === 'chromium' ? process.env.CUECRAFT_CHROMIUM || undefined : undefined,
+    env: selectedEngine === 'webkit' && process.env.CUECRAFT_WEBKIT_LIBS
+      ? { ...process.env, LD_LIBRARY_PATH: process.env.CUECRAFT_WEBKIT_LIBS }
+      : undefined,
   });
   const context = await browser.newContext({ acceptDownloads: true });
   const page = await context.newPage();
