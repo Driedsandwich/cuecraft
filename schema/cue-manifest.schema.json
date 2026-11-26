@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CueCraft cue manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "cues"],
+  "properties": {
+    "version": { "const": 1 },
+    "cues": { "type": "array", "items": { "$ref": "#/definitions/cue" } }
+  },
+  "definitions": {
+    "cue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id", "sound_file", "category", "caption_short", "caption_long",
+        "icon", "duration_ms", "direction_source", "confirmed_by_author", "confidence"
+      ],
+      "properties": {
+        "event_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$" },
+        "sound_file": {
+          "type": "string",
+          "maxLength": 240,
+          "pattern": "^(?!\\s*$)(?!/)(?!.*\\/$)(?!.*//)(?!.*(?:^|/)\\.{1,2}(?:/|$))[^\\\\:%?#\\x00-\\x1F\\x7F]+$"
+        },
+        "category": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,63}$",
+          "not": { "const": "unknown" }
+        },
+        "caption_short": { "type": "string", "maxLength": 64, "pattern": "\\S" },
+        "caption_long": { "type": "string", "maxLength": 240, "pattern": "\\S" },
+        "icon": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,63}$" },
+        "duration_ms": { "type": "integer", "minimum": 250, "maximum": 10000 },
+        "direction_source": { "enum": ["none", "game_coordinates"] },
+        "confirmed_by_author": { "const": true },
+        "confidence": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Clipped CLAP cosine similarity, or null for a manually authored cue."
+        }
+      }
+    }
+  }
+}

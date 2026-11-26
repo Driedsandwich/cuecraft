@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "by_mode": {
+    "sound": {
+      "trials": 1,
+      "cleared": 1,
+      "missed": 0,
+      "wrong_door": 0,
+      "timeout": 0,
+      "before_cue": 0
+    },
+    "silent": {
+      "trials": 2,
+      "cleared": 0,
+      "missed": 2,
+      "wrong_door": 1,
+      "timeout": 1,
+      "before_cue": 0
+    },
+    "visual": {
+      "trials": 1,
+      "cleared": 1,
+      "missed": 0,
+      "wrong_door": 0,
+      "timeout": 0,
+      "before_cue": 0
+    }
+  },
+  "trials": [
+    {
+      "mode": "sound",
+      "event_id": "door.knock",
+      "expected_door": "right",
+      "selected_door": "right",
+      "cleared": true,
+      "missed": false,
+      "outcome": "correct",
+      "elapsed_ms": 2893,
+      "cue_at_ms": 2350,
+      "response_ms": 542
+    },
+    {
+      "mode": "silent",
+      "event_id": "door.knock",
+      "expected_door": "right",
+      "selected_door": "left",
+      "cleared": false,
+      "missed": true,
+      "outcome": "wrong_door",
+      "elapsed_ms": 2733,
+      "cue_at_ms": 2350,
+      "response_ms": 382
+    },
+    {
+      "mode": "visual",
+      "event_id": "door.knock",
+      "expected_door": "right",
+      "selected_door": "right",
+      "cleared": true,
+      "missed": false,
+      "outcome": "correct",
+      "elapsed_ms": 5401,
+      "cue_at_ms": 2350,
+      "response_ms": 3051
+    },
+    {
+      "mode": "silent",
+      "event_id": "door.knock",
+      "expected_door": "right",
+      "selected_door": null,
+      "cleared": false,
+      "missed": true,
+      "outcome": "timeout",
+      "elapsed_ms": 15000,
+      "cue_at_ms": 2353,
+      "response_ms": null
+    }
+  ]
+}

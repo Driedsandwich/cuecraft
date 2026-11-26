@@ -1,0 +1,134 @@
+[
+  {
+    "category": "footsteps",
+    "prompts": [
+      "The sound of footsteps.",
+      "A person walking, making footstep sounds.",
+      "Footsteps on the ground."
+    ],
+    "caption_short": "Footsteps",
+    "caption_long": "Footsteps can be heard.",
+    "icon": "footsteps",
+    "duration_seconds": 2.0
+  },
+  {
+    "category": "door_movement",
+    "prompts": [
+      "The sound of a door opening or closing.",
+      "A door swings open and shuts.",
+      "Opening and shutting a door."
+    ],
+    "caption_short": "Door moves",
+    "caption_long": "A door opens or closes.",
+    "icon": "door",
+    "duration_seconds": 2.0
+  },
+  {
+    "category": "ui_click",
+    "prompts": [
+      "The sound of a user interface button click.",
+      "Clicking a button in a game menu.",
+      "A short click when selecting an on-screen button."
+    ],
+    "caption_short": "Button click",
+    "caption_long": "A menu or interface button clicks.",
+    "icon": "cursor-click",
+    "duration_seconds": 1.0
+  },
+  {
+    "category": "laser",
+    "prompts": [
+      "The sound of a laser firing.",
+      "A science fiction laser gun shooting.",
+      "A laser weapon fires an energy beam."
+    ],
+    "caption_short": "Laser fires",
+    "caption_long": "A laser shot goes off.",
+    "icon": "laser",
+    "duration_seconds": 1.5
+  },
+  {
+    "category": "explosion",
+    "prompts": [
+      "The sound of an explosion.",
+      "A loud blast as something explodes.",
+      "An explosive boom."
+    ],
+    "caption_short": "Explosion",
+    "caption_long": "An explosion goes off.",
+    "icon": "explosion",
+    "duration_seconds": 2.5
+  },
+  {
+    "category": "metal_impact",
+    "prompts": [
+      "The sound of metal being struck.",
+      "A metallic clang from hitting metal.",
+      "An object strikes a piece of metal."
+    ],
+    "caption_short": "Metal clang",
+    "caption_long": "Something strikes metal.",
+    "icon": "metal-impact",
+    "duration_seconds": 1.5
+  },
+  {
+    "category": "computer_noise",
+    "prompts": [
+      "The sound of electronic computer noises.",
+      "A computer makes synthetic electronic sounds.",
+      "Electronic beeps and noises from a computer."
+    ],
+    "caption_short": "Electronic sounds",
+    "caption_long": "A computer makes electronic sounds.",
+    "icon": "computer",
+    "duration_seconds": 2.0
+  },
+  {
+    "category": "spaceship_engine",
+    "prompts": [
+      "The sound of a spaceship engine running.",
+      "A spacecraft motor hums and rumbles.",
+      "The droning sound of a science fiction engine."
+    ],
+    "caption_short": "Engine hum",
+    "caption_long": "A spacecraft engine hums.",
+    "icon": "engine",
+    "duration_seconds": 2.5
+  },
+  {
+    "category": "cloth_rustle",
+    "prompts": [
+      "The sound of cloth rustling.",
+      "Fabric rubbing and rustling as it moves.",
+      "A piece of cloth being handled."
+    ],
+    "caption_short": "Fabric rustles",
+    "caption_long": "Fabric rustles as it moves.",
+    "icon": "fabric",
+    "duration_seconds": 1.5
+  },
+  {
+    "category": "page_turn",
+    "prompts": [
+      "The sound of a book page turning.",
+      "Flipping through the pages of a book.",
+      "Paper pages rustle as a page is turned."
+    ],
+    "caption_short": "Page turns",
+    "caption_long": "A book page turns.",
+    "icon": "book",
+    "duration_seconds": 1.5
+  },
+  {
+    "category": "door_knock",
+    "prompts": [
+      "Knocking on a door.",
+      "A hollow rap on a wooden door.",
+      "A short series of taps against a door."
+    ],
+    "caption_short": "Door knocks",
+    "caption_long": "Knocking at a door.",
+    "icon": "knock",
+    "duration_seconds": 3.0
+  }
+]

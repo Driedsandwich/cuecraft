@@ -1,0 +1,133 @@
+/* 2026-11-26 に色覚の模擬の色差の線で 4 組を直した */
+/* audit:contrast body normal --text --background */
+/* audit:contrast muted-copy normal --text-muted --background */
+/* audit:contrast surface-copy normal --text --surface */
+/* audit:contrast muted-on-surface normal --text-muted --surface */
+/* audit:contrast raised-copy normal --text --surface-strong */
+/* audit:contrast muted-on-raised normal --text-muted --surface-strong */
+/* audit:contrast view-title large --text --background */
+/* audit:contrast on-accent normal --on-accent --accent */
+/* audit:contrast on-success normal --on-success --success */
+/* audit:contrast on-danger normal --on-danger --danger */
+/* audit:contrast on-warning normal --on-warning --warning */
+/* audit:contrast error-copy normal --danger --surface-strong */
+/* audit:contrast error-on-surface normal --danger --surface */
+/* audit:contrast control-label normal --on-control --control */
+/* audit:contrast control-hover-label normal --on-control --control-hover */
+/* audit:contrast results-label normal --on-result-strong --result-strong */
+/* audit:contrast decision-1-mark nontext --decision-1 --surface */
+/* audit:contrast decision-2-mark nontext --decision-2 --surface */
+/* audit:contrast decision-3-mark nontext --decision-3 --surface */
+/* audit:contrast focus-on-background nontext --focus --background */
+/* audit:contrast focus-on-surface nontext --focus --surface */
+/* audit:contrast focus-on-raised nontext --focus --surface-strong */
+/* audit:contrast cue-door-rings nontext --room-ink --room-line */
+/* audit:contrast cue-door-ink nontext --accent --cue-keyline */
+
+/* audit:ladder grayscale
+   --background --surface --surface-strong
+   --border --text-muted --text */
+
+/* audit:group decisions
+   --decision-1 --decision-2 --decision-3 */
+
+/* audit:group key-role-separation
+   --accent --success --decision-1 */
+
+/* audit:group negative-role-separation
+   --danger --decision-2 */
+
+/* audit:group attention
+   --accent --warning --decision-3 */
+
+/* data-theme is an alias for readers of the audit file. CueCraft sets data-palette. */
+
+/* 1 — Doorway amber */
+:root[data-palette="1"], :root[data-theme="cuecraft-1"] {
+  --background: #F8F4EB;
+  --surface: #EFE9DC;
+  --surface-strong: #DFD7C7;
+  --border: #A9A294;
+  --text: #25211C;
+  --text-muted: #514A3F;
+  --accent: #FFC757;
+  --on-accent: #261803;
+  --success: #2D583A;
+  --on-success: #FFFFFF;
+  --danger: #8D3028;
+  --on-danger: #FFFFFF;
+  --warning: #525521;
+  --on-warning: #FFFFFF;
+  --focus: #645A4B;
+  --decision-1: #0E2A57;
+  --decision-2: #724B86;
+  --decision-3: #74716A;
+  --control: #39342B;
+  --control-hover: #51483A;
+  --on-control: #FFFCF2;
+  --result-strong: #201D19;
+  --on-result-strong: #FFFCF2;
+  --room-ink: #151515;
+  --room-line: #FFFFFF;
+  --cue-keyline: #151515;
+}
+
+/* 2 — Oscilloscope cyan */
+:root[data-palette="2"], :root[data-theme="cuecraft-2"] {
+  --background: #101719;
+  --surface: #1B2529;
+  --surface-strong: #293940;
+  --border: #536A73;
+  --text: #EAF4F7;
+  --text-muted: #ADC2CA;
+  --accent: #5BD8F0;
+  --on-accent: #102622;
+  --success: #82AC69;
+  --on-success: #142211;
+  --danger: #FFA393;
+  --on-danger: #331613;
+  --warning: #DBBF71;
+  --on-warning: #2C2110;
+  --focus: #96AAB9;
+  --decision-1: #F2F2F2;
+  --decision-2: #BB95D5;
+  --decision-3: #88989E;
+  --control: #364B54;
+  --control-hover: #4B606B;
+  --on-control: #F0F7F8;
+  --result-strong: #DDE9EC;
+  --on-result-strong: #132024;
+  --room-ink: #151515;
+  --room-line: #FFFFFF;
+  --cue-keyline: #151515;
+}
+
+/* 3 — Burned-in captions */
+:root[data-palette="3"], :root[data-theme="cuecraft-3"] {
+  --background: #F8F8F8;
+  --surface: #EEEEEE;
+  --surface-strong: #DDDDDD;
+  --border: #AAAAAA;
+  --text: #2C2C2C;
+  --text-muted: #505050;
+  --accent: #111111;
+  --on-accent: #FFFFFF;
+  --success: #315944;
+  --on-success: #FFFFFF;
+  --danger: #8B311E;
+  --on-danger: #FFFFFF;
+  --warning: #69531E;
+  --on-warning: #FFFFFF;
+  --focus: #595959;
+  --decision-1: #0B2A50;
+  --decision-2: #765C90;
+  --decision-3: #7B7B7B;
+  --control: #505050;
+  --control-hover: #3F3F3F;
+  --on-control: #FFFFFF;
+  --result-strong: #3B3B3B;
+  --on-result-strong: #FFFFFF;
+  --room-ink: #151515;
+  --room-line: #FFFFFF;
+  --cue-keyline: #FFFFFF;
+}

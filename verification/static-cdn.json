@@ -1,0 +1,192 @@
+{
+  "tested_at_utc": "2026-11-26T07:57:37.639Z",
+  "browser": "Chromium 156.0.8078.4",
+  "url": "http://127.0.0.1:40213/a/b/c/index.html",
+  "server": "python3 -m http.server",
+  "files": [
+    {
+      "path": "assets/classification-worker-42qOChhq.js",
+      "bytes": 826288
+    },
+    {
+      "path": "assets/index-CeZuuohF.js",
+      "bytes": 151511
+    },
+    {
+      "path": "assets/room-buEj8iXJ.webp",
+      "bytes": 110248
+    },
+    {
+      "path": "assets/index-CpLJKFyQ.css",
+      "bytes": 22236
+    },
+    {
+      "path": "index.html",
+      "bytes": 13993
+    },
+    {
+      "path": "audio/impactWood_medium_001.mp3",
+      "bytes": 2726
+    },
+    {
+      "path": "audio/License.txt",
+      "bytes": 608
+    }
+  ],
+  "total_bytes": 1127610,
+  "palettes": {
+    "1": "#FFC757",
+    "2": "#5BD8F0",
+    "3": "#111111"
+  },
+  "trials": [
+    {
+      "mode": "sound",
+      "event_id": "door.knock",
+      "expected_door": "center",
+      "selected_door": "center",
+      "cleared": true,
+      "missed": false,
+      "outcome": "correct",
+      "elapsed_ms": 3381,
+      "cue_at_ms": 1751,
+      "response_ms": 1630
+    },
+    {
+      "mode": "silent",
+      "event_id": "door.knock",
+      "expected_door": "center",
+      "selected_door": "left",
+      "cleared": false,
+      "missed": true,
+      "outcome": "wrong_door",
+      "elapsed_ms": 3408,
+      "cue_at_ms": 1750,
+      "response_ms": 1658
+    },
+    {
+      "mode": "visual",
+      "event_id": "door.knock",
+      "expected_door": "center",
+      "selected_door": "center",
+      "cleared": true,
+      "missed": false,
+      "outcome": "correct",
+      "elapsed_ms": 1833,
+      "cue_at_ms": 1750,
+      "response_ms": 82
+    }
+  ],
+  "knocks": {
+    "started": 3,
+    "ended": 3
+  },
+  "ranking": [
+    "Footsteps similarity 0.376",
+    "Door knock similarity 0.288",
+    "Cloth rustle similarity 0.135"
+  ],
+  "local_responses": [
+    {
+      "url": "http://127.0.0.1:40213/a/b/c/index.html",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:40213/a/b/c/assets/index-CpLJKFyQ.css",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:40213/a/b/c/assets/room-buEj8iXJ.webp",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:40213/a/b/c/assets/index-CeZuuohF.js",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:40213/a/b/c/audio/impactWood_medium_001.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:40213/a/b/c/audio/impactWood_medium_001.mp3",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:40213/a/b/c/assets/classification-worker-42qOChhq.js",
+      "status": 200
+    }
+  ],
+  "cdn_responses": [
+    {
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/ort-wasm-simd-threaded.jsep.mjs",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/ort-wasm-simd-threaded.jsep.wasm",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/ort-wasm-simd-threaded.jsep.mjs",
+      "status": 200
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/ort-wasm-simd-threaded.jsep.wasm",
+      "status": 200
+    }
+  ],
+  "model_responses": [
+    {
+      "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/preprocessor_config.json",
+      "status": 307
+    },
+    {
+      "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/config.json",
+      "status": 307
+    },
+    {
+      "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/tokenizer.json",
+      "status": 307
+    },
+    {
+      "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/tokenizer_config.json",
+      "status": 307
+    },
+    {
+      "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/config.json",
+      "status": 307
+    },
+    {
+      "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/onnx/audio_model_quantized.onnx",
+      "status": 302
+    },
+    {
+      "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/onnx/text_model_quantized.onnx",
+      "status": 302
+    }
+  ],
+  "blocked_cdn_response": "Classification failed. AI model files could not be loaded. Check your connection and try again.",
+  "retry_status": "Top candidate: Footsteps \u00b7 similarity 0.376.",
+  "uploads": [],
+  "page_errors": [],
+  "virtual_audio_monitor": {
+    "browser": "Chromium 156.0.8078.4, full binary in headless mode",
+    "url": "http://127.0.0.1:37311/a/b/c/index.html",
+    "output": "PulseAudio null sink monitor",
+    "sample_rate": 48000,
+    "format": "stereo signed 16-bit PCM",
+    "knock_peaks": [
+      {
+        "time_seconds": 1.045,
+        "absolute_amplitude": 29034
+      },
+      {
+        "time_seconds": 1.265,
+        "absolute_amplitude": 28918
+      },
+      {
+        "time_seconds": 1.485,
+        "absolute_amplitude": 28918
+      }
+    ]
+  }
+}

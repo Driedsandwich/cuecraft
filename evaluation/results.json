@@ -1,0 +1,1350 @@
+{
+  "frozen_at": "2026-11-26T15:15:40+09:00",
+  "protocol_sha256": "cb3b6317087dfcd2b01803326bc7d3c0dc14d2299c025feda28a393517a9ffa4",
+  "inference_started_utc": "2026-11-26T06:18:04.372Z",
+  "completed_utc": "2026-11-26T06:18:20.711Z",
+  "previous_39_sha256_overlap": 0,
+  "model": {
+    "id": "Xenova/clap-htsat-unfused",
+    "revision": "c28f2883575e590e04d3146ff0713c2448d691ba",
+    "dtype": "q8"
+  },
+  "runtime": {
+    "node": "v26.13.0",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "Intel(R) N100",
+    "logical_parallelism": 4
+  },
+  "load_and_warmup_ms": 2712.383564,
+  "mean_decode_and_classify_ms": 389.33401617142863,
+  "modes": {
+    "baseline": {
+      "options": {
+        "minConfidence": 0.2,
+        "metalClickMargin": 0
+      },
+      "overall": {
+        "n": 35,
+        "top1": 21,
+        "top3": 32,
+        "unknown": 1,
+        "accepted": 34,
+        "accepted_correct": 20,
+        "top1_rate": 0.6,
+        "top3_rate": 0.9142857142857143,
+        "unknown_rate": 0.02857142857142857,
+        "accepted_top1_rate": 0.5882352941176471,
+        "accepted_metal_as_ui_click": 7,
+        "accepted_ui_click_as_metal": 0
+      },
+      "by_class": {
+        "footsteps": {
+          "n": 5,
+          "top1": 2,
+          "top3": 5,
+          "unknown": 0,
+          "accepted": 5,
+          "accepted_correct": 2,
+          "top1_rate": 0.4,
+          "top3_rate": 1,
+          "unknown_rate": 0,
+          "accepted_top1_rate": 0.4,
+          "accepted_metal_as_ui_click": 0,
+          "accepted_ui_click_as_metal": 0
+        },
+        "door_movement": {
+          "n": 5,
+          "top1": 2,
+          "top3": 2,
+          "unknown": 0,
+          "accepted": 5,
+          "accepted_correct": 2,
+          "top1_rate": 0.4,
+          "top3_rate": 0.4,
+          "unknown_rate": 0,
+          "accepted_top1_rate": 0.4,
+          "accepted_metal_as_ui_click": 0,
+          "accepted_ui_click_as_metal": 0
+        },
+        "ui_click": {
+          "n": 4,
+          "top1": 3,
+          "top3": 4,
+          "unknown": 1,
+          "accepted": 3,
+          "accepted_correct": 2,
+          "top1_rate": 0.75,
+          "top3_rate": 1,
+          "unknown_rate": 0.25,
+          "accepted_top1_rate": 0.6666666666666666,
+          "accepted_metal_as_ui_click": 0,
+          "accepted_ui_click_as_metal": 0
+        },
+        "laser": {
+          "n": 5,
+          "top1": 5,
+          "top3": 5,
+          "unknown": 0,
+          "accepted": 5,
+          "accepted_correct": 5,
+          "top1_rate": 1,
+          "top3_rate": 1,
+          "unknown_rate": 0,
+          "accepted_top1_rate": 1,
+          "accepted_metal_as_ui_click": 0,
+          "accepted_ui_click_as_metal": 0
+        },
+        "explosion": {
+          "n": 3,
+          "top1": 3,
+          "top3": 3,
+          "unknown": 0,
+          "accepted": 3,
+          "accepted_correct": 3,
+          "top1_rate": 1,
+          "top3_rate": 1,
+          "unknown_rate": 0,
+          "accepted_top1_rate": 1,
+          "accepted_metal_as_ui_click": 0,
+          "accepted_ui_click_as_metal": 0
+        },
+        "metal_impact": {
+          "n": 8,
+          "top1": 1,
+          "top3": 8,
+          "unknown": 0,
+          "accepted": 8,
+          "accepted_correct": 1,
+          "top1_rate": 0.125,
+          "top3_rate": 1,
+          "unknown_rate": 0,
+          "accepted_top1_rate": 0.125,
+          "accepted_metal_as_ui_click": 7,
+          "accepted_ui_click_as_metal": 0
+        },
+        "spaceship_engine": {
+          "n": 5,
+          "top1": 5,
+          "top3": 5,
+          "unknown": 0,
+          "accepted": 5,
+          "accepted_correct": 5,
+          "top1_rate": 1,
+          "top3_rate": 1,
+          "unknown_rate": 0,
+          "accepted_top1_rate": 1,
+          "accepted_metal_as_ui_click": 0,
+          "accepted_ui_click_as_metal": 0
+        }
+      }
+    },
+    "metal_click_experiment": {
+      "options": {
+        "minConfidence": 0.2,
+        "metalClickMargin": 0.05
+      },
+      "overall": {
+        "n": 35,
+        "top1": 21,
+        "top3": 32,
+        "unknown": 2,
+        "accepted": 33,
+        "accepted_correct": 20,
+        "top1_rate": 0.6,
+        "top3_rate": 0.9142857142857143,
+        "unknown_rate": 0.05714285714285714,
+        "accepted_top1_rate": 0.6060606060606061,
+        "accepted_metal_as_ui_click": 6,
+        "accepted_ui_click_as_metal": 0
+      },
+      "by_class": {
+        "footsteps": {
+          "n": 5,
+          "top1": 2,
+          "top3": 5,
+          "unknown": 0,
+          "accepted": 5,
+          "accepted_correct": 2,
+          "top1_rate": 0.4,
+          "top3_rate": 1,
+          "unknown_rate": 0,
+          "accepted_top1_rate": 0.4,
+          "accepted_metal_as_ui_click": 0,
+          "accepted_ui_click_as_metal": 0
+        },
+        "door_movement": {
+          "n": 5,
+          "top1": 2,
+          "top3": 2,
+          "unknown": 0,
+          "accepted": 5,
+          "accepted_correct": 2,
+          "top1_rate": 0.4,
+          "top3_rate": 0.4,
+          "unknown_rate": 0,
+          "accepted_top1_rate": 0.4,
+          "accepted_metal_as_ui_click": 0,
+          "accepted_ui_click_as_metal": 0
+        },
+        "ui_click": {
+          "n": 4,
+          "top1": 3,
+          "top3": 4,
+          "unknown": 1,
+          "accepted": 3,
+          "accepted_correct": 2,
+          "top1_rate": 0.75,
+          "top3_rate": 1,
+          "unknown_rate": 0.25,
+          "accepted_top1_rate": 0.6666666666666666,
+          "accepted_metal_as_ui_click": 0,
+          "accepted_ui_click_as_metal": 0
+        },
+        "laser": {
+          "n": 5,
+          "top1": 5,
+          "top3": 5,
+          "unknown": 0,
+          "accepted": 5,
+          "accepted_correct": 5,
+          "top1_rate": 1,
+          "top3_rate": 1,
+          "unknown_rate": 0,
+          "accepted_top1_rate": 1,
+          "accepted_metal_as_ui_click": 0,
+          "accepted_ui_click_as_metal": 0
+        },
+        "explosion": {
+          "n": 3,
+          "top1": 3,
+          "top3": 3,
+          "unknown": 0,
+          "accepted": 3,
+          "accepted_correct": 3,
+          "top1_rate": 1,
+          "top3_rate": 1,
+          "unknown_rate": 0,
+          "accepted_top1_rate": 1,
+          "accepted_metal_as_ui_click": 0,
+          "accepted_ui_click_as_metal": 0
+        },
+        "metal_impact": {
+          "n": 8,
+          "top1": 1,
+          "top3": 8,
+          "unknown": 1,
+          "accepted": 7,
+          "accepted_correct": 1,
+          "top1_rate": 0.125,
+          "top3_rate": 1,
+          "unknown_rate": 0.125,
+          "accepted_top1_rate": 0.14285714285714285,
+          "accepted_metal_as_ui_click": 6,
+          "accepted_ui_click_as_metal": 0
+        },
+        "spaceship_engine": {
+          "n": 5,
+          "top1": 5,
+          "top3": 5,
+          "unknown": 0,
+          "accepted": 5,
+          "accepted_correct": 5,
+          "top1_rate": 1,
+          "top3_rate": 1,
+          "unknown_rate": 0,
+          "accepted_top1_rate": 1,
+          "accepted_metal_as_ui_click": 0,
+          "accepted_ui_click_as_metal": 0
+        }
+      }
+    }
+  },
+  "predictions": [
+    {
+      "path": "audio/rpg-audio/footstep04.ogg",
+      "truth": "footsteps",
+      "duration_seconds": 0.32283333333333336,
+      "elapsed_ms": 350.60688800000025,
+      "top3": [
+        {
+          "category": "footsteps",
+          "cosine_similarity": 0.3807639087577378,
+          "confidence": 0.3807639087577378
+        },
+        {
+          "category": "cloth_rustle",
+          "cosine_similarity": 0.16067979151174075,
+          "confidence": 0.16067979151174075
+        },
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.10336963494773496,
+          "confidence": 0.10336963494773496
+        }
+      ],
+      "baseline": {
+        "category": "footsteps",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "footsteps",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/rpg-audio/footstep06.ogg",
+      "truth": "footsteps",
+      "duration_seconds": 0.242125,
+      "elapsed_ms": 361.0604840000001,
+      "top3": [
+        {
+          "category": "footsteps",
+          "cosine_similarity": 0.3364023650897158,
+          "confidence": 0.3364023650897158
+        },
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.17350112511257176,
+          "confidence": 0.17350112511257176
+        },
+        {
+          "category": "door_movement",
+          "cosine_similarity": 0.15996496447123548,
+          "confidence": 0.15996496447123548
+        }
+      ],
+      "baseline": {
+        "category": "footsteps",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "footsteps",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/rpg-audio/footstep08.ogg",
+      "truth": "footsteps",
+      "duration_seconds": 0.25558333333333333,
+      "elapsed_ms": 355.56796299999996,
+      "top3": [
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.24168865107750284,
+          "confidence": 0.24168865107750284
+        },
+        {
+          "category": "footsteps",
+          "cosine_similarity": 0.22591240769814513,
+          "confidence": 0.22591240769814513
+        },
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.218394218005813,
+          "confidence": 0.218394218005813
+        }
+      ],
+      "baseline": {
+        "category": "explosion",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "explosion",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/impact-sounds/footstep_grass_004.ogg",
+      "truth": "footsteps",
+      "duration_seconds": 0.5902291666666667,
+      "elapsed_ms": 353.7075540000001,
+      "top3": [
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.280696141410668,
+          "confidence": 0.280696141410668
+        },
+        {
+          "category": "footsteps",
+          "cosine_similarity": 0.25525286559366195,
+          "confidence": 0.25525286559366195
+        },
+        {
+          "category": "computer_noise",
+          "cosine_similarity": 0.23710491533896344,
+          "confidence": 0.23710491533896344
+        }
+      ],
+      "baseline": {
+        "category": "ui_click",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "ui_click",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/impact-sounds/footstep_wood_004.ogg",
+      "truth": "footsteps",
+      "duration_seconds": 0.24791666666666667,
+      "elapsed_ms": 348.240057,
+      "top3": [
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.3476609992162209,
+          "confidence": 0.3476609992162209
+        },
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.24130016478805874,
+          "confidence": 0.24130016478805874
+        },
+        {
+          "category": "footsteps",
+          "cosine_similarity": 0.21225587768274165,
+          "confidence": 0.21225587768274165
+        }
+      ],
+      "baseline": {
+        "category": "ui_click",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "ui_click",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/rpg-audio/doorClose_3.ogg",
+      "truth": "door_movement",
+      "duration_seconds": 0.7139375,
+      "elapsed_ms": 321.60355100000015,
+      "top3": [
+        {
+          "category": "door_movement",
+          "cosine_similarity": 0.27568164213463636,
+          "confidence": 0.27568164213463636
+        },
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.18102989217520904,
+          "confidence": 0.18102989217520904
+        },
+        {
+          "category": "computer_noise",
+          "cosine_similarity": 0.0285962258576724,
+          "confidence": 0.0285962258576724
+        }
+      ],
+      "baseline": {
+        "category": "door_movement",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "door_movement",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/rpg-audio/doorClose_4.ogg",
+      "truth": "door_movement",
+      "duration_seconds": 0.603375,
+      "elapsed_ms": 326.96999099999994,
+      "top3": [
+        {
+          "category": "door_movement",
+          "cosine_similarity": 0.38051850908324963,
+          "confidence": 0.38051850908324963
+        },
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.18731634085430676,
+          "confidence": 0.18731634085430676
+        },
+        {
+          "category": "footsteps",
+          "cosine_similarity": 0.06375126606416465,
+          "confidence": 0.06375126606416465
+        }
+      ],
+      "baseline": {
+        "category": "door_movement",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "door_movement",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/doorClose_002.ogg",
+      "truth": "door_movement",
+      "duration_seconds": 0.5325833333333333,
+      "elapsed_ms": 407.35037999999986,
+      "top3": [
+        {
+          "category": "laser",
+          "cosine_similarity": 0.398093498391083,
+          "confidence": 0.398093498391083
+        },
+        {
+          "category": "computer_noise",
+          "cosine_similarity": 0.20253351557744145,
+          "confidence": 0.20253351557744145
+        },
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.15269324388075334,
+          "confidence": 0.15269324388075334
+        }
+      ],
+      "baseline": {
+        "category": "laser",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "laser",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/doorOpen_000.ogg",
+      "truth": "door_movement",
+      "duration_seconds": 0.5316041666666667,
+      "elapsed_ms": 343.3230649999996,
+      "top3": [
+        {
+          "category": "laser",
+          "cosine_similarity": 0.48962688542182103,
+          "confidence": 0.48962688542182103
+        },
+        {
+          "category": "computer_noise",
+          "cosine_similarity": 0.33425385416207487,
+          "confidence": 0.33425385416207487
+        },
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.25496674979665346,
+          "confidence": 0.25496674979665346
+        }
+      ],
+      "baseline": {
+        "category": "laser",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "laser",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/doorOpen_002.ogg",
+      "truth": "door_movement",
+      "duration_seconds": 0.5325833333333333,
+      "elapsed_ms": 334.22919999999976,
+      "top3": [
+        {
+          "category": "laser",
+          "cosine_similarity": 0.4736312295526622,
+          "confidence": 0.4736312295526622
+        },
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.2859134460873537,
+          "confidence": 0.2859134460873537
+        },
+        {
+          "category": "computer_noise",
+          "cosine_similarity": 0.24572727017960372,
+          "confidence": 0.24572727017960372
+        }
+      ],
+      "baseline": {
+        "category": "laser",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "laser",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/interface-sounds/click_005.ogg",
+      "truth": "ui_click",
+      "duration_seconds": 0.010020833333333333,
+      "elapsed_ms": 340.1592389999996,
+      "top3": [
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.19787469289039478,
+          "confidence": 0.19787469289039478
+        },
+        {
+          "category": "door_movement",
+          "cosine_similarity": 0.19699577778893945,
+          "confidence": 0.19699577778893945
+        },
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.09626471971722597,
+          "confidence": 0.09626471971722597
+        }
+      ],
+      "baseline": {
+        "category": "unknown",
+        "reason": "below_min_confidence"
+      },
+      "metal_click_experiment": {
+        "category": "unknown",
+        "reason": "below_min_confidence"
+      }
+    },
+    {
+      "path": "audio/interface-sounds/select_001.ogg",
+      "truth": "ui_click",
+      "duration_seconds": 0.043291666666666666,
+      "elapsed_ms": 366.39955499999996,
+      "top3": [
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.4568009865110539,
+          "confidence": 0.4568009865110539
+        },
+        {
+          "category": "laser",
+          "cosine_similarity": 0.1780842106001502,
+          "confidence": 0.1780842106001502
+        },
+        {
+          "category": "door_movement",
+          "cosine_similarity": 0.087663667303004,
+          "confidence": 0.087663667303004
+        }
+      ],
+      "baseline": {
+        "category": "ui_click",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "ui_click",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/interface-sounds/select_004.ogg",
+      "truth": "ui_click",
+      "duration_seconds": 0.38277083333333334,
+      "elapsed_ms": 438.27864900000077,
+      "top3": [
+        {
+          "category": "laser",
+          "cosine_similarity": 0.38625810594964627,
+          "confidence": 0.38625810594964627
+        },
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.3598155050289784,
+          "confidence": 0.3598155050289784
+        },
+        {
+          "category": "computer_noise",
+          "cosine_similarity": 0.30567266258651654,
+          "confidence": 0.30567266258651654
+        }
+      ],
+      "baseline": {
+        "category": "laser",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "laser",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/interface-sounds/toggle_002.ogg",
+      "truth": "ui_click",
+      "duration_seconds": 0.1393125,
+      "elapsed_ms": 515.6872579999999,
+      "top3": [
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.337781982478856,
+          "confidence": 0.337781982478856
+        },
+        {
+          "category": "computer_noise",
+          "cosine_similarity": 0.2361068868330669,
+          "confidence": 0.2361068868330669
+        },
+        {
+          "category": "laser",
+          "cosine_similarity": 0.0704578543929576,
+          "confidence": 0.0704578543929576
+        }
+      ],
+      "baseline": {
+        "category": "ui_click",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "ui_click",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/laserLarge_003.ogg",
+      "truth": "laser",
+      "duration_seconds": 0.7157916666666667,
+      "elapsed_ms": 429.8884629999993,
+      "top3": [
+        {
+          "category": "laser",
+          "cosine_similarity": 0.3169324947200003,
+          "confidence": 0.3169324947200003
+        },
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.190663577799016,
+          "confidence": 0.190663577799016
+        },
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.1568014539250506,
+          "confidence": 0.1568014539250506
+        }
+      ],
+      "baseline": {
+        "category": "laser",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "laser",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/laserRetro_002.ogg",
+      "truth": "laser",
+      "duration_seconds": 0.2550625,
+      "elapsed_ms": 448.5805079999991,
+      "top3": [
+        {
+          "category": "laser",
+          "cosine_similarity": 0.3804786669989144,
+          "confidence": 0.3804786669989144
+        },
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.22798939557760559,
+          "confidence": 0.22798939557760559
+        },
+        {
+          "category": "door_movement",
+          "cosine_similarity": 0.2155234726397654,
+          "confidence": 0.2155234726397654
+        }
+      ],
+      "baseline": {
+        "category": "laser",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "laser",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/laserRetro_004.ogg",
+      "truth": "laser",
+      "duration_seconds": 0.2786458333333333,
+      "elapsed_ms": 439.02465799999845,
+      "top3": [
+        {
+          "category": "laser",
+          "cosine_similarity": 0.5135026240394359,
+          "confidence": 0.5135026240394359
+        },
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.21860054173139903,
+          "confidence": 0.21860054173139903
+        },
+        {
+          "category": "door_movement",
+          "cosine_similarity": 0.10743601506001542,
+          "confidence": 0.10743601506001542
+        }
+      ],
+      "baseline": {
+        "category": "laser",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "laser",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/laserSmall_001.ogg",
+      "truth": "laser",
+      "duration_seconds": 0.24735416666666668,
+      "elapsed_ms": 390.0203359999996,
+      "top3": [
+        {
+          "category": "laser",
+          "cosine_similarity": 0.5214378799571618,
+          "confidence": 0.5214378799571618
+        },
+        {
+          "category": "door_movement",
+          "cosine_similarity": 0.22419729636481484,
+          "confidence": 0.22419729636481484
+        },
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.19642729740730813,
+          "confidence": 0.19642729740730813
+        }
+      ],
+      "baseline": {
+        "category": "laser",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "laser",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/laserSmall_003.ogg",
+      "truth": "laser",
+      "duration_seconds": 0.30035416666666664,
+      "elapsed_ms": 400.6075889999993,
+      "top3": [
+        {
+          "category": "laser",
+          "cosine_similarity": 0.45789845838177323,
+          "confidence": 0.45789845838177323
+        },
+        {
+          "category": "door_movement",
+          "cosine_similarity": 0.21720205880219326,
+          "confidence": 0.21720205880219326
+        },
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.1941277002756321,
+          "confidence": 0.1941277002756321
+        }
+      ],
+      "baseline": {
+        "category": "laser",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "laser",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/explosionCrunch_002.ogg",
+      "truth": "explosion",
+      "duration_seconds": 1.25575,
+      "elapsed_ms": 338.36728100000073,
+      "top3": [
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.5426823917443789,
+          "confidence": 0.5426823917443789
+        },
+        {
+          "category": "page_turn",
+          "cosine_similarity": 0.21259961501044164,
+          "confidence": 0.21259961501044164
+        },
+        {
+          "category": "cloth_rustle",
+          "cosine_similarity": 0.12887381486560506,
+          "confidence": 0.12887381486560506
+        }
+      ],
+      "baseline": {
+        "category": "explosion",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "explosion",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/explosionCrunch_003.ogg",
+      "truth": "explosion",
+      "duration_seconds": 1.5533958333333333,
+      "elapsed_ms": 342.25949500000024,
+      "top3": [
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.678478845032295,
+          "confidence": 0.678478845032295
+        },
+        {
+          "category": "page_turn",
+          "cosine_similarity": 0.14907772549260576,
+          "confidence": 0.14907772549260576
+        },
+        {
+          "category": "laser",
+          "cosine_similarity": 0.13833320369431945,
+          "confidence": 0.13833320369431945
+        }
+      ],
+      "baseline": {
+        "category": "explosion",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "explosion",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/explosionCrunch_004.ogg",
+      "truth": "explosion",
+      "duration_seconds": 1.9801458333333333,
+      "elapsed_ms": 396.84258000000045,
+      "top3": [
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.6372336181501354,
+          "confidence": 0.6372336181501354
+        },
+        {
+          "category": "page_turn",
+          "cosine_similarity": 0.17901984616395322,
+          "confidence": 0.17901984616395322
+        },
+        {
+          "category": "laser",
+          "cosine_similarity": 0.16046218238490442,
+          "confidence": 0.16046218238490442
+        }
+      ],
+      "baseline": {
+        "category": "explosion",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "explosion",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/impact-sounds/impactMetal_heavy_000.ogg",
+      "truth": "metal_impact",
+      "duration_seconds": 0.16766666666666666,
+      "elapsed_ms": 301.44737499999974,
+      "top3": [
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.343284609723024,
+          "confidence": 0.343284609723024
+        },
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.23394069925017713,
+          "confidence": 0.23394069925017713
+        },
+        {
+          "category": "computer_noise",
+          "cosine_similarity": 0.10908630068058486,
+          "confidence": 0.10908630068058486
+        }
+      ],
+      "baseline": {
+        "category": "ui_click",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "ui_click",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/impact-sounds/impactMetal_heavy_004.ogg",
+      "truth": "metal_impact",
+      "duration_seconds": 0.1338125,
+      "elapsed_ms": 319.1470079999999,
+      "top3": [
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.34732468162625674,
+          "confidence": 0.34732468162625674
+        },
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.29296157908084564,
+          "confidence": 0.29296157908084564
+        },
+        {
+          "category": "laser",
+          "cosine_similarity": 0.09478220819064553,
+          "confidence": 0.09478220819064553
+        }
+      ],
+      "baseline": {
+        "category": "ui_click",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "ui_click",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/impact-sounds/impactMetal_light_000.ogg",
+      "truth": "metal_impact",
+      "duration_seconds": 0.3514791666666667,
+      "elapsed_ms": 389.12898799999857,
+      "top3": [
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.34492344480399584,
+          "confidence": 0.34492344480399584
+        },
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.23464570264555873,
+          "confidence": 0.23464570264555873
+        },
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.11831569357849378,
+          "confidence": 0.11831569357849378
+        }
+      ],
+      "baseline": {
+        "category": "metal_impact",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "metal_impact",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/impact-sounds/impactMetal_light_004.ogg",
+      "truth": "metal_impact",
+      "duration_seconds": 0.21339583333333334,
+      "elapsed_ms": 454.64220699999896,
+      "top3": [
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.2963141692520228,
+          "confidence": 0.2963141692520228
+        },
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.2384468702449008,
+          "confidence": 0.2384468702449008
+        },
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.069720396947275,
+          "confidence": 0.069720396947275
+        }
+      ],
+      "baseline": {
+        "category": "ui_click",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "ui_click",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/impact-sounds/impactMetal_medium_001.ogg",
+      "truth": "metal_impact",
+      "duration_seconds": 0.1434375,
+      "elapsed_ms": 372.64771500000097,
+      "top3": [
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.25560948308139714,
+          "confidence": 0.25560948308139714
+        },
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.2386003430534661,
+          "confidence": 0.2386003430534661
+        },
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.0019417914157398523,
+          "confidence": 0.0019417914157398523
+        }
+      ],
+      "baseline": {
+        "category": "ui_click",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "unknown",
+        "reason": "ambiguous_metal_click"
+      }
+    },
+    {
+      "path": "audio/impact-sounds/impactMetal_medium_004.ogg",
+      "truth": "metal_impact",
+      "duration_seconds": 0.1094375,
+      "elapsed_ms": 468.2482340000006,
+      "top3": [
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.3042138257800289,
+          "confidence": 0.3042138257800289
+        },
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.2537819546985488,
+          "confidence": 0.2537819546985488
+        },
+        {
+          "category": "laser",
+          "cosine_similarity": 0.036925869004482754,
+          "confidence": 0.036925869004482754
+        }
+      ],
+      "baseline": {
+        "category": "ui_click",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "ui_click",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/impactMetal_000.ogg",
+      "truth": "metal_impact",
+      "duration_seconds": 0.6348958333333333,
+      "elapsed_ms": 415.826774000001,
+      "top3": [
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.3070837906055388,
+          "confidence": 0.3070837906055388
+        },
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.30290187234235955,
+          "confidence": 0.30290187234235955
+        },
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.19321944267914037,
+          "confidence": 0.19321944267914037
+        }
+      ],
+      "baseline": {
+        "category": "ui_click",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "ui_click",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/impactMetal_004.ogg",
+      "truth": "metal_impact",
+      "duration_seconds": 0.3895208333333333,
+      "elapsed_ms": 390.5183190000007,
+      "top3": [
+        {
+          "category": "ui_click",
+          "cosine_similarity": 0.30739726827843344,
+          "confidence": 0.30739726827843344
+        },
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.2553152530025534,
+          "confidence": 0.2553152530025534
+        },
+        {
+          "category": "metal_impact",
+          "cosine_similarity": 0.2409646142330747,
+          "confidence": 0.2409646142330747
+        }
+      ],
+      "baseline": {
+        "category": "ui_click",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "ui_click",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/spaceEngineLarge_000.ogg",
+      "truth": "spaceship_engine",
+      "duration_seconds": 5,
+      "elapsed_ms": 432.82210999999916,
+      "top3": [
+        {
+          "category": "spaceship_engine",
+          "cosine_similarity": 0.5543034361117248,
+          "confidence": 0.5543034361117248
+        },
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.3124653723661195,
+          "confidence": 0.3124653723661195
+        },
+        {
+          "category": "page_turn",
+          "cosine_similarity": 0.09486038935706992,
+          "confidence": 0.09486038935706992
+        }
+      ],
+      "baseline": {
+        "category": "spaceship_engine",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "spaceship_engine",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/spaceEngineLarge_004.ogg",
+      "truth": "spaceship_engine",
+      "duration_seconds": 5,
+      "elapsed_ms": 439.0167970000002,
+      "top3": [
+        {
+          "category": "spaceship_engine",
+          "cosine_similarity": 0.5009735034619804,
+          "confidence": 0.5009735034619804
+        },
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.2722123430119545,
+          "confidence": 0.2722123430119545
+        },
+        {
+          "category": "laser",
+          "cosine_similarity": 0.1693414974916942,
+          "confidence": 0.1693414974916942
+        }
+      ],
+      "baseline": {
+        "category": "spaceship_engine",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "spaceship_engine",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/spaceEngineLow_000.ogg",
+      "truth": "spaceship_engine",
+      "duration_seconds": 5,
+      "elapsed_ms": 489.294734000001,
+      "top3": [
+        {
+          "category": "spaceship_engine",
+          "cosine_similarity": 0.5690319046818996,
+          "confidence": 0.5690319046818996
+        },
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.2979112525487192,
+          "confidence": 0.2979112525487192
+        },
+        {
+          "category": "page_turn",
+          "cosine_similarity": 0.07912754393046567,
+          "confidence": 0.07912754393046567
+        }
+      ],
+      "baseline": {
+        "category": "spaceship_engine",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "spaceship_engine",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/spaceEngineSmall_000.ogg",
+      "truth": "spaceship_engine",
+      "duration_seconds": 5,
+      "elapsed_ms": 475.6622889999999,
+      "top3": [
+        {
+          "category": "spaceship_engine",
+          "cosine_similarity": 0.6130063446932075,
+          "confidence": 0.6130063446932075
+        },
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.13223441848597148,
+          "confidence": 0.13223441848597148
+        },
+        {
+          "category": "computer_noise",
+          "cosine_similarity": 0.09252733418079898,
+          "confidence": 0.09252733418079898
+        }
+      ],
+      "baseline": {
+        "category": "spaceship_engine",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "spaceship_engine",
+        "reason": null
+      }
+    },
+    {
+      "path": "audio/sci-fi-sounds/spaceEngineSmall_004.ogg",
+      "truth": "spaceship_engine",
+      "duration_seconds": 5,
+      "elapsed_ms": 329.51327200000196,
+      "top3": [
+        {
+          "category": "spaceship_engine",
+          "cosine_similarity": 0.502070751091745,
+          "confidence": 0.502070751091745
+        },
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.05077405642455491,
+          "confidence": 0.05077405642455491
+        },
+        {
+          "category": "page_turn",
+          "cosine_similarity": 0.009762868110009027,
+          "confidence": 0.009762868110009027
+        }
+      ],
+      "baseline": {
+        "category": "spaceship_engine",
+        "reason": null
+      },
+      "metal_click_experiment": {
+        "category": "spaceship_engine",
+        "reason": null
+      }
+    }
+  ]
+}

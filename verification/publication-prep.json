@@ -1,0 +1,475 @@
+{
+  "chromium_static": {
+    "tested_at_utc": "2026-11-26T09:58:28.259Z",
+    "browser": "Chromium 156.0.8078.4",
+    "url": "http://127.0.0.1:35937/a/b/c/index.html",
+    "server": "python3 -m http.server",
+    "files": [
+      {
+        "path": "assets/classification-worker-42qOChhq.js",
+        "bytes": 826288,
+        "sha256": "72fa1f70eb9c9916aa594472d2cc84ec591f9ae330e7c02fe477ac7370d8204f"
+      },
+      {
+        "path": "assets/index-CG1ffpFk.js",
+        "bytes": 151571,
+        "sha256": "74c372bfd7778fea7592cc6b7c69185042d8ce96bb4b1351cc336f58c6b77eb1"
+      },
+      {
+        "path": "assets/room-buEj8iXJ.webp",
+        "bytes": 110248,
+        "sha256": "0219fea734375422421e70ca6f0483458ab604ebb4a7f086f031d67a8dd003ee"
+      },
+      {
+        "path": "assets/index-CpLJKFyQ.css",
+        "bytes": 22236,
+        "sha256": "636c0e0898dd8f49df48b47711f65a6af0c02e2bc04f41db6f1d6d42881a2849"
+      },
+      {
+        "path": "index.html",
+        "bytes": 13993,
+        "sha256": "014cf00a0c284e70d7340d313d27554ae22cb69512902cf364e984073efce337"
+      },
+      {
+        "path": "audio/rpg-audio/footstep09.mp3",
+        "bytes": 7532,
+        "sha256": "5a8286e67538b47322465ee42632cfa0f3b1e20f8b50c7ceae7b55ace0dc38eb"
+      },
+      {
+        "path": "audio/impactWood_medium_001.mp3",
+        "bytes": 2726,
+        "sha256": "d4cba9c4211619095a92f436f3ce97bfb55279093b7be6cf7fe52ad420802d0f"
+      },
+      {
+        "path": "audio/License.txt",
+        "bytes": 608,
+        "sha256": "b49aa9c56b04528b95913de13e506a0f7c5e807b9925db9bfef86af1f91120db"
+      },
+      {
+        "path": "audio/rpg-audio/License.txt",
+        "bytes": 478,
+        "sha256": "5735dfd72cb64cbbceda4ebc00c380c41ca680edb82ff153aa7c9ab97614c539"
+      }
+    ],
+    "total_bytes": 1135680,
+    "palettes": {
+      "1": "#FFC757",
+      "2": "#5BD8F0",
+      "3": "#111111"
+    },
+    "trials": [
+      {
+        "mode": "sound",
+        "event_id": "door.knock",
+        "expected_door": "center",
+        "selected_door": "center",
+        "cleared": true,
+        "missed": false,
+        "outcome": "correct",
+        "elapsed_ms": 3414,
+        "cue_at_ms": 1751,
+        "response_ms": 1663
+      },
+      {
+        "mode": "silent",
+        "event_id": "door.knock",
+        "expected_door": "center",
+        "selected_door": "left",
+        "cleared": false,
+        "missed": true,
+        "outcome": "wrong_door",
+        "elapsed_ms": 3413,
+        "cue_at_ms": 1750,
+        "response_ms": 1662
+      },
+      {
+        "mode": "visual",
+        "event_id": "door.knock",
+        "expected_door": "center",
+        "selected_door": "center",
+        "cleared": true,
+        "missed": false,
+        "outcome": "correct",
+        "elapsed_ms": 1994,
+        "cue_at_ms": 1750,
+        "response_ms": 244
+      }
+    ],
+    "knocks": {
+      "started": 3,
+      "ended": 3
+    },
+    "ranking": [
+      "Footsteps similarity 0.376",
+      "Door knock similarity 0.288",
+      "Cloth rustle similarity 0.135"
+    ],
+    "local_responses": [
+      {
+        "url": "http://127.0.0.1:35937/a/b/c/index.html",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:35937/a/b/c/assets/index-CpLJKFyQ.css",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:35937/a/b/c/assets/index-CG1ffpFk.js",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:35937/a/b/c/assets/room-buEj8iXJ.webp",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:35937/a/b/c/audio/impactWood_medium_001.mp3",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:35937/a/b/c/audio/impactWood_medium_001.mp3",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:35937/a/b/c/assets/classification-worker-42qOChhq.js",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:35937/a/b/c/audio/rpg-audio/footstep09.mp3",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:35937/a/b/c/audio/rpg-audio/footstep09.mp3",
+        "status": 200
+      }
+    ],
+    "demo": {
+      "audio": "audio/rpg-audio/footstep09.mp3",
+      "preview_duration_seconds": 0.215229,
+      "ranking": [
+        "Footsteps similarity 0.439",
+        "Door knock similarity 0.323",
+        "Explosion similarity 0.263"
+      ]
+    },
+    "cdn_responses": [
+      {
+        "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/ort-wasm-simd-threaded.jsep.mjs",
+        "status": 200
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/ort-wasm-simd-threaded.jsep.wasm",
+        "status": 200
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/ort-wasm-simd-threaded.jsep.mjs",
+        "status": 200
+      },
+      {
+        "url": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0-dev.20250409-89f8206ba4/dist/ort-wasm-simd-threaded.jsep.wasm",
+        "status": 200
+      }
+    ],
+    "model_responses": [
+      {
+        "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/config.json",
+        "status": 307
+      },
+      {
+        "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/tokenizer_config.json",
+        "status": 307
+      },
+      {
+        "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/tokenizer.json",
+        "status": 307
+      },
+      {
+        "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/preprocessor_config.json",
+        "status": 307
+      },
+      {
+        "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/config.json",
+        "status": 307
+      },
+      {
+        "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/onnx/text_model_quantized.onnx",
+        "status": 302
+      },
+      {
+        "url": "https://huggingface.co/Xenova/clap-htsat-unfused/resolve/c28f2883575e590e04d3146ff0713c2448d691ba/onnx/audio_model_quantized.onnx",
+        "status": 302
+      }
+    ],
+    "blocked_cdn_response": "Classification failed. AI model files could not be loaded. Check your connection and try again.",
+    "retry_status": "Top candidate: Footsteps · similarity 0.376.",
+    "uploads": [],
+    "page_errors": []
+  },
+  "demo_selection": {
+    "source_pack": "https://kenney.nl/assets/rpg-audio",
+    "source_archive_sha256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b",
+    "source_clip": "Audio/footstep09.ogg",
+    "source_sha256": "9324ebb9b2c5bcd078dcb523c6518d38a9f34081069d511602c2efb14ce06ce2",
+    "mp3_sha256": "5a8286e67538b47322465ee42632cfa0f3b1e20f8b50c7ceae7b55ace0dc38eb",
+    "license_sha256": "5735dfd72cb64cbbceda4ebc00c380c41ca680edb82ff153aa7c9ab97614c539",
+    "candidate_count": 26,
+    "matching_evaluation_sha256": 0,
+    "matching_previous_experiment_sha256": 0,
+    "selection": "Highest top-two cosine gap among candidates ranked Footsteps first.",
+    "final_browser_measurement": {
+      "tested_at_utc": "2026-11-26T10:00:04.909Z",
+      "browser": "156.0.8078.4",
+      "app_entry": "Sounds / Classify sample",
+      "mount": "/a/b/c/index.html",
+      "top3": [
+        {
+          "category": "footsteps",
+          "cosine_similarity": 0.43910611550329764,
+          "confidence": 0.43910611550329764
+        },
+        {
+          "category": "door_knock",
+          "cosine_similarity": 0.3225054866553179,
+          "confidence": 0.3225054866553179
+        },
+        {
+          "category": "explosion",
+          "cosine_similarity": 0.26291178666871196,
+          "confidence": 0.26291178666871196
+        }
+      ],
+      "margin": 0.11660062884797973
+    }
+  },
+  "webkit_static": {
+    "tested_at_utc": "2026-11-26T09:58:55.288Z",
+    "browser": "WebKit 26.5",
+    "url": "http://127.0.0.1:45617/a/b/c/index.html",
+    "server": "python3 -m http.server",
+    "palettes": {
+      "1": "#FFC757",
+      "2": "#5BD8F0",
+      "3": "#111111"
+    },
+    "trials": [
+      {
+        "mode": "sound",
+        "event_id": "door.knock",
+        "expected_door": "center",
+        "selected_door": "center",
+        "cleared": true,
+        "missed": false,
+        "outcome": "correct",
+        "elapsed_ms": 3400,
+        "cue_at_ms": 1750,
+        "response_ms": 1650
+      },
+      {
+        "mode": "silent",
+        "event_id": "door.knock",
+        "expected_door": "center",
+        "selected_door": "left",
+        "cleared": false,
+        "missed": true,
+        "outcome": "wrong_door",
+        "elapsed_ms": 3416,
+        "cue_at_ms": 1750,
+        "response_ms": 1666
+      },
+      {
+        "mode": "visual",
+        "event_id": "door.knock",
+        "expected_door": "center",
+        "selected_door": "center",
+        "cleared": true,
+        "missed": false,
+        "outcome": "correct",
+        "elapsed_ms": 2115,
+        "cue_at_ms": 1751,
+        "response_ms": 364
+      }
+    ],
+    "knocks": {
+      "started": 3,
+      "ended": 3
+    },
+    "uploaded_audio": "audio/impactWood_medium_001.mp3",
+    "status": "Top candidate: Door knock · similarity 0.251.",
+    "ranking": [
+      "Door knock similarity 0.251",
+      "UI click similarity 0.203",
+      "Explosion similarity 0.143"
+    ],
+    "page_errors": [],
+    "simulated_ogg_failure": true
+  },
+  "browser_codecs": [
+    {
+      "tested_at_utc": "2026-11-26T09:55:47.261Z",
+      "engine": "chromium",
+      "browser": "156.0.8078.4",
+      "mount": "/a/b/c/index.html",
+      "server": "python3 -m http.server",
+      "rankings": {
+        "wav": {
+          "status": "Top candidate: Footsteps · similarity 0.372.",
+          "ranking": [
+            "Footsteps similarity 0.372",
+            "Door knock similarity 0.274",
+            "Cloth rustle similarity 0.134"
+          ]
+        },
+        "ogg": {
+          "status": "Top candidate: Footsteps · similarity 0.376.",
+          "ranking": [
+            "Footsteps similarity 0.376",
+            "Door knock similarity 0.288",
+            "Cloth rustle similarity 0.135"
+          ]
+        },
+        "mp3": {
+          "status": "Top candidate: Footsteps · similarity 0.435.",
+          "ranking": [
+            "Footsteps similarity 0.435",
+            "Door knock similarity 0.254",
+            "Cloth rustle similarity 0.193"
+          ]
+        },
+        "m4a": {
+          "status": "Top candidate: Footsteps · similarity 0.386.",
+          "ranking": [
+            "Footsteps similarity 0.386",
+            "Door knock similarity 0.274",
+            "Cloth rustle similarity 0.147"
+          ]
+        }
+      },
+      "errors": [],
+      "completed_at_utc": "2026-11-26T09:56:04.719Z"
+    },
+    {
+      "tested_at_utc": "2026-11-26T09:57:54.041Z",
+      "engine": "webkit",
+      "browser": "26.5",
+      "mount": "/a/b/c/index.html",
+      "server": "python3 -m http.server",
+      "rankings": {
+        "wav": {
+          "status": "Top candidate: Footsteps · similarity 0.373.",
+          "ranking": [
+            "Footsteps similarity 0.373",
+            "Door knock similarity 0.275",
+            "Cloth rustle similarity 0.138"
+          ]
+        },
+        "ogg": {
+          "status": "Top candidate: Footsteps · similarity 0.379.",
+          "ranking": [
+            "Footsteps similarity 0.379",
+            "Door knock similarity 0.288",
+            "Cloth rustle similarity 0.143"
+          ]
+        },
+        "mp3": {
+          "status": "Top candidate: Footsteps · similarity 0.246.",
+          "ranking": [
+            "Footsteps similarity 0.246",
+            "Door knock similarity 0.068",
+            "Cloth rustle similarity 0.055"
+          ]
+        },
+        "m4a": {
+          "status": "Top candidate: Footsteps · similarity 0.394.",
+          "ranking": [
+            "Footsteps similarity 0.394",
+            "Door knock similarity 0.279",
+            "Cloth rustle similarity 0.149"
+          ]
+        }
+      },
+      "errors": [],
+      "completed_at_utc": "2026-11-26T09:58:18.814Z"
+    }
+  ],
+  "chromium_supplemental": {
+    "tested_at_utc": "2026-11-26T09:55:47.261Z",
+    "engine": "supplemental",
+    "browser": "156.0.8078.4",
+    "mount": "/a/b/c/index.html",
+    "server": "python3 -m http.server",
+    "vite_palettes": [
+      1,
+      2,
+      3,
+      0
+    ],
+    "touch_status": "Correct door.",
+    "mime": {
+      "overrides": 2,
+      "messages": [
+        "wasm streaming compile failed: TypeError: Failed to execute 'compile' on 'WebAssembly': Incorrect response MIME type. Expected 'application/wasm'.",
+        "falling back to ArrayBuffer instantiation"
+      ],
+      "status": "Top candidate: Footsteps · similarity 0.376.",
+      "ranking": [
+        "Footsteps similarity 0.376",
+        "Door knock similarity 0.288",
+        "Cloth rustle similarity 0.135"
+      ]
+    },
+    "unknown": {
+      "cutoff": 1,
+      "status": "Unknown · top similarity 0.310 is below the threshold.",
+      "ranking": [
+        "UI click similarity 0.310",
+        "Door movement similarity 0.207",
+        "Door knock similarity 0.162"
+      ],
+      "review_hidden": true
+    },
+    "completed_at_utc": "2026-11-26T09:56:21.715Z"
+  },
+  "virtual_audio_output": [
+    {
+      "tested_at_utc": "2026-11-26T09:59:09.905Z",
+      "engine": "chromium",
+      "browser": "156.0.8078.4",
+      "capture": "PulseAudio null sink monitor, 48 kHz stereo PCM",
+      "non_silent_knocks": 3,
+      "detection_threshold_fraction_of_peak": 0.25,
+      "peak_pcm_levels": [
+        29043,
+        28927,
+        28927
+      ],
+      "start_gaps_ms": [
+        220,
+        220
+      ]
+    },
+    {
+      "tested_at_utc": "2026-11-26T09:59:22.316Z",
+      "engine": "webkit",
+      "browser": "26.5",
+      "capture": "PulseAudio null sink monitor, 48 kHz stereo PCM",
+      "non_silent_knocks": 3,
+      "detection_threshold_fraction_of_peak": 0.25,
+      "peak_pcm_levels": [
+        27908,
+        28938,
+        28938
+      ],
+      "start_gaps_ms": [
+        218.41666666666666,
+        220
+      ]
+    }
+  ],
+  "evaluation_replay": {
+    "completed_at_utc": "2026-11-26T09:49:27.437Z",
+    "protocol_sha256": "cb3b6317087dfcd2b01803326bc7d3c0dc14d2299c025feda28a393517a9ffa4",
+    "identical_scores_ranks_decisions_and_metrics": true,
+    "clips": 35,
+    "top1": 21,
+    "top3": 32
+  }
+}

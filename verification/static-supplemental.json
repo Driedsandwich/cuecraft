@@ -1,0 +1,29 @@
+{
+  "tested_at_utc": "2026-11-26T07:57:18.541Z",
+  "vite_dev_palettes": [
+    1,
+    2,
+    3,
+    0
+  ],
+  "vite_dev_switch_preserved_view": true,
+  "browser": "Chromium 156.0.8078.4",
+  "url": "http://127.0.0.1:36611/a/b/c/",
+  "touch_viewport_width": 390,
+  "touch_trial_status": "Correct door.",
+  "mime_overrides": 2,
+  "override_mime_type": "application/octet-stream",
+  "mime_messages": [
+    "wasm streaming compile failed: TypeError: Failed to execute 'compile' on 'WebAssembly': Incorrect response MIME type. Expected 'application/wasm'.",
+    "falling back to ArrayBuffer instantiation"
+  ],
+  "ranking": [
+    "Footsteps similarity 0.376",
+    "Door knock similarity 0.288",
+    "Cloth rustle similarity 0.135"
+  ],
+  "unknown": "Unknown · top similarity 0.310 is below the threshold.",
+  "unknown_clip": "evaluation/audio/interface-sounds/click_005.ogg",
+  "unknown_test_cutoff": 1,
+  "unknown_review_hidden": true
+}

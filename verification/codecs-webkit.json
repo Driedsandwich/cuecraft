@@ -1,0 +1,42 @@
+{
+  "tested_at_utc": "2026-11-26T07:54:30.670Z",
+  "browser": "webkit 26.5",
+  "url": "http://127.0.0.1:37687/a/b/c/index.html",
+  "server": "python3 -m http.server",
+  "clip": "footstep04",
+  "rankings": {
+    "wav": {
+      "status": "Top candidate: Footsteps · similarity 0.373.",
+      "ranking": [
+        "Footsteps similarity 0.373",
+        "Door knock similarity 0.275",
+        "Cloth rustle similarity 0.138"
+      ]
+    },
+    "mp3": {
+      "status": "Top candidate: Footsteps · similarity 0.246.",
+      "ranking": [
+        "Footsteps similarity 0.246",
+        "Door knock similarity 0.068",
+        "Cloth rustle similarity 0.055"
+      ]
+    },
+    "m4a": {
+      "status": "Top candidate: Footsteps · similarity 0.325.",
+      "ranking": [
+        "Footsteps similarity 0.325",
+        "Door knock similarity 0.181",
+        "UI click similarity 0.080"
+      ]
+    },
+    "ogg": {
+      "status": "Top candidate: Footsteps · similarity 0.379.",
+      "ranking": [
+        "Footsteps similarity 0.379",
+        "Door knock similarity 0.288",
+        "Cloth rustle similarity 0.143"
+      ]
+    }
+  },
+  "page_errors": []
+}

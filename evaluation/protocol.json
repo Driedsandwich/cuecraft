@@ -1,0 +1,457 @@
+{
+  "frozen_at": "2026-11-26T15:15:40+09:00",
+  "model": "Xenova/clap-htsat-unfused",
+  "model_revision": "c28f2883575e590e04d3146ff0713c2448d691ba",
+  "dtype": "q8",
+  "baseline": {
+    "minConfidence": 0.2,
+    "metalClickMargin": 0
+  },
+  "metal_click_experiment": {
+    "minConfidence": 0.2,
+    "metalClickMargin": 0.05
+  },
+  "candidates": [
+    {
+      "category": "footsteps",
+      "prompts": [
+        "The sound of footsteps.",
+        "A person walking, making footstep sounds.",
+        "Footsteps on the ground."
+      ]
+    },
+    {
+      "category": "door_movement",
+      "prompts": [
+        "The sound of a door opening or closing.",
+        "A door swings open and shuts.",
+        "Opening and shutting a door."
+      ]
+    },
+    {
+      "category": "ui_click",
+      "prompts": [
+        "The sound of a user interface button click.",
+        "Clicking a button in a game menu.",
+        "A short click when selecting an on-screen button."
+      ]
+    },
+    {
+      "category": "laser",
+      "prompts": [
+        "The sound of a laser firing.",
+        "A science fiction laser gun shooting.",
+        "A laser weapon fires an energy beam."
+      ]
+    },
+    {
+      "category": "explosion",
+      "prompts": [
+        "The sound of an explosion.",
+        "A loud blast as something explodes.",
+        "An explosive boom."
+      ]
+    },
+    {
+      "category": "metal_impact",
+      "prompts": [
+        "The sound of metal being struck.",
+        "A metallic clang from hitting metal.",
+        "An object strikes a piece of metal."
+      ]
+    },
+    {
+      "category": "computer_noise",
+      "prompts": [
+        "The sound of electronic computer noises.",
+        "A computer makes synthetic electronic sounds.",
+        "Electronic beeps and noises from a computer."
+      ]
+    },
+    {
+      "category": "spaceship_engine",
+      "prompts": [
+        "The sound of a spaceship engine running.",
+        "A spacecraft motor hums and rumbles.",
+        "The droning sound of a science fiction engine."
+      ]
+    },
+    {
+      "category": "cloth_rustle",
+      "prompts": [
+        "The sound of cloth rustling.",
+        "Fabric rubbing and rustling as it moves.",
+        "A piece of cloth being handled."
+      ]
+    },
+    {
+      "category": "page_turn",
+      "prompts": [
+        "The sound of a book page turning.",
+        "Flipping through the pages of a book.",
+        "Paper pages rustle as a page is turned."
+      ]
+    }
+  ],
+  "sources": {
+    "rpg-audio": {
+      "source_page": "https://kenney.nl/assets/rpg-audio",
+      "original_archive_sha256": "6dbeaf8544da958d8f2adcb4a4a4b76c1ade34a05f8ab9edccd327da7375f38b",
+      "original_retrieved_utc": "2026-11-20T04:35:04.275264+00:00",
+      "license": "CC0-1.0"
+    },
+    "interface-sounds": {
+      "source_page": "https://kenney.nl/assets/interface-sounds",
+      "original_archive_sha256": "f2193d072726d6758a5f7871b2dcc54dcce0d5c35c6f0a62f92549b327c81232",
+      "original_retrieved_utc": "2026-11-20T04:35:08.965515+00:00",
+      "license": "CC0-1.0"
+    },
+    "sci-fi-sounds": {
+      "source_page": "https://kenney.nl/assets/sci-fi-sounds",
+      "original_archive_sha256": "119340f351a5098ad814f78719438c0da355a9ce8a4c8a3af6a8d48aa3d49e04",
+      "original_retrieved_utc": "2026-11-20T04:35:14.754470+00:00",
+      "license": "CC0-1.0"
+    },
+    "impact-sounds": {
+      "source_page": "https://kenney.nl/assets/impact-sounds",
+      "original_archive_sha256": "029d734af1582474edf3a694d1b0cebc97c1c152f2f39fa34d4c2bafc5de77f8",
+      "original_retrieved_utc": "2026-11-20T04:35:18.935464+00:00",
+      "license": "CC0-1.0"
+    }
+  },
+  "previous_39": [
+    {
+      "path": "packs/rpg-audio/Audio/footstep00.ogg",
+      "sha256": "6fe61ef1fc3bcf0e253bf2eb64759db6cb69e2fe452f4d88cc597ecf78a3d601"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/footstep01.ogg",
+      "sha256": "313472dba31fd0c855376069fa368bb5a198c27251cc8398ef464578b7047a4c"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/footstep02.ogg",
+      "sha256": "2d9575b7dead6e1217ca113991fc5229e9b6d998ea0726ebbb277e7398ab888f"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/footstep03.ogg",
+      "sha256": "a86756b9af9f370455ab47844239bb07fd1bee7a113068c91f0fcd9b72703fae"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/doorOpen_1.ogg",
+      "sha256": "4ab93bab96522d8eb109ff96dc57cb6765deb02448fe14c10472084be5bb2a0b"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/doorOpen_2.ogg",
+      "sha256": "68962fb0458c9bac59dec3adefa9849703c7c89d34712de03dd0075d095e79e9"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/doorClose_1.ogg",
+      "sha256": "834d29c60a8a8bfb50b158cdb6b7dfa8f02812a408a1ee9703d038dfab0b1aeb"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/doorClose_2.ogg",
+      "sha256": "4aa4fe79836c53cd6d0cb0b22ddc33b9901429463ae1bb75131f072683f63f21"
+    },
+    {
+      "path": "packs/interface-sounds/Audio/click_001.ogg",
+      "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
+    },
+    {
+      "path": "packs/interface-sounds/Audio/click_002.ogg",
+      "sha256": "adcd1f4adc35f1b41bc1b5bbefeff7aa44f2f3f0d96d3199b544140c7c1e761c"
+    },
+    {
+      "path": "packs/interface-sounds/Audio/click_003.ogg",
+      "sha256": "2fa929138bc3a0f432696588f66eac94b8f6d463905ec8808c6461ce4b054292"
+    },
+    {
+      "path": "packs/interface-sounds/Audio/click_004.ogg",
+      "sha256": "09e2c1b643b71b9aff9932b4e02d78db116446b9a14b00a5b2a9b28d2668fd8e"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/laserLarge_000.ogg",
+      "sha256": "a56d95794cd732d6c2d66ce488c14cf557fe526c282897c9a77675c2bd9b77e6"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/laserLarge_001.ogg",
+      "sha256": "e678aca631495b7dfef4ac625f0349875ccac81a60f538d530e072241af3e4bd"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/laserSmall_000.ogg",
+      "sha256": "72b589eadd41781257ac859e4f4d030222e623390e4a1a83f6d05329a6e026f1"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/laserRetro_000.ogg",
+      "sha256": "2a203a007d24cc7e607eb8bec1d86bedba7f551911217ce2c4c1f31393aed32c"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/explosionCrunch_000.ogg",
+      "sha256": "4b597d658d0ae101f0a030fbeea5fc3a4292ab85f017470a8254a8e7959cbd69"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/explosionCrunch_001.ogg",
+      "sha256": "fdd04d6f0032d4d57c134ad37f3587d2d00e58c9572715275bd8cf4f43593576"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/lowFrequency_explosion_000.ogg",
+      "sha256": "3cb48d86dab63140cfb9aaeea4d4a6846abaca5831d157d8adbec0490da26343"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/lowFrequency_explosion_001.ogg",
+      "sha256": "cdda50600a4928f2f1b8371224d53c171ac799c1cf2c30b11999508985250b3b"
+    },
+    {
+      "path": "packs/impact-sounds/Audio/impactMetal_heavy_002.ogg",
+      "sha256": "b914c8f1eb7c0f34bb165d7c77f4be0351f6be0660c13c53e65424e262e2c093"
+    },
+    {
+      "path": "packs/impact-sounds/Audio/impactMetal_heavy_003.ogg",
+      "sha256": "b0f2ba4dabde9a87eb9c188a19d31e0c2300fd321adeba08d3b9b8aa011d7037"
+    },
+    {
+      "path": "packs/impact-sounds/Audio/impactMetal_light_002.ogg",
+      "sha256": "25a96f90a9a1f88a531e824e126f0519504625e5635e65a72e4f31611428db29"
+    },
+    {
+      "path": "packs/impact-sounds/Audio/impactMetal_medium_002.ogg",
+      "sha256": "7e89ce2ca0dbda95ea2b78d4b50791cab35c10d20e9f5ccd45dd0b00e99ff548"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/computerNoise_000.ogg",
+      "sha256": "1527944e16eb14b48ee03fe3e7ce6aae94262833a4e1f83928d451a7414fe4e1"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/computerNoise_001.ogg",
+      "sha256": "29b4842f6d8c0ba2b0cb00bfaff3b852b492bb43197a82e697917aacbe106757"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/computerNoise_002.ogg",
+      "sha256": "6ae9bb261c6536d1699972da0cdbf6e0762cf7e9b925adb64a06ff375255cb71"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/computerNoise_003.ogg",
+      "sha256": "5b1b73bbe6e6ad1b1d39422f640f1bbee3376e8e18916f9305b04b9d143f5cf3"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/spaceEngine_000.ogg",
+      "sha256": "c06e84fb6734ddd0ce7242351e0952d560b3b3e47430172e8944f761d7bb1fc8"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/spaceEngine_001.ogg",
+      "sha256": "ee53af299758b664c086d9ca99efecb41168596ea9fb1c5c24ac4389f94aea6b"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/spaceEngine_002.ogg",
+      "sha256": "5a1b1cc6d335944dd9ef94578b6bad939195d3020f61780c19425d2f6b3583db"
+    },
+    {
+      "path": "packs/sci-fi-sounds/Audio/spaceEngine_003.ogg",
+      "sha256": "e100065a0c2ddc2c4aa301fe5b002e251fb31a07bad674a51183964a6b6a0e6a"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/cloth1.ogg",
+      "sha256": "ddb93a3671233f95da0e0b10367f082f7eb42fa6caaddcf776410aa8833c747d"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/cloth2.ogg",
+      "sha256": "8a7451193c38bc05483aec25dd193e163a15d44cf7fff04ac7912573231b0201"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/cloth3.ogg",
+      "sha256": "a48632d17a4f1416541d261a32a31612e01267144c407fa3ecab3ff410f0085b"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/cloth4.ogg",
+      "sha256": "e7ab9a6c4466dea874196c61f59bf1da05cfe58748f42fadd695d441a154a99b"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/bookFlip1.ogg",
+      "sha256": "fa81ac2fedc8c641661b87e349630a36c9800e795e0c800e029214efdbe26a7d"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/bookFlip2.ogg",
+      "sha256": "3409042acbfaebc24c1a6327dc073e36f9250841712e96c5040da566a97df73c"
+    },
+    {
+      "path": "packs/rpg-audio/Audio/bookFlip3.ogg",
+      "sha256": "c85db5dceb3f1df073e960630277eaa88a5afda0477c1ddd68dad707621767be"
+    }
+  ],
+  "items": [
+    {
+      "path": "audio/rpg-audio/footstep04.ogg",
+      "truth": "footsteps",
+      "sha256": "fd264d72a7cd622b82abde202f4ed09fa7de95d34c36473ee938ce66cdf39830"
+    },
+    {
+      "path": "audio/rpg-audio/footstep06.ogg",
+      "truth": "footsteps",
+      "sha256": "6cabfe7ae95d227a84066c6e17014ac31cc7c89b14ef51d7877e98352d4a64fb"
+    },
+    {
+      "path": "audio/rpg-audio/footstep08.ogg",
+      "truth": "footsteps",
+      "sha256": "668f14dc1254d0d0f33025e9c7dbcdf2c2f00462ed0e07fb8f099c1d711c1337"
+    },
+    {
+      "path": "audio/impact-sounds/footstep_grass_004.ogg",
+      "truth": "footsteps",
+      "sha256": "086fd4ab3546a507ea5f5c759a9a10e535c95ade13705c238bc0eeffd7d4e8ba"
+    },
+    {
+      "path": "audio/impact-sounds/footstep_wood_004.ogg",
+      "truth": "footsteps",
+      "sha256": "b33e0854e2b3f6b6492e25c25ef8f90447a332f7c6bb25dd02edced9581d3441"
+    },
+    {
+      "path": "audio/rpg-audio/doorClose_3.ogg",
+      "truth": "door_movement",
+      "sha256": "d0a2540e5e1639bc2fbeef34e76f28e9f9cb8a151736a0ac4c13859994328d0e"
+    },
+    {
+      "path": "audio/rpg-audio/doorClose_4.ogg",
+      "truth": "door_movement",
+      "sha256": "fd21c0e7a9d0317375d2561590f0770dd3380ee35507d064862cb44d6f71595b"
+    },
+    {
+      "path": "audio/sci-fi-sounds/doorClose_002.ogg",
+      "truth": "door_movement",
+      "sha256": "01c7d15e90ae1b218812597d04c20e3df872367ebf22cd99d66dddd5fdb542a4"
+    },
+    {
+      "path": "audio/sci-fi-sounds/doorOpen_000.ogg",
+      "truth": "door_movement",
+      "sha256": "5b7e07eccd4413ad9ef3720c2d14f9cc699f4c50111e9b2f48bd60e6f1a164c3"
+    },
+    {
+      "path": "audio/sci-fi-sounds/doorOpen_002.ogg",
+      "truth": "door_movement",
+      "sha256": "84473b70b0b2f69bd325fffee5790f030ff6597d178efddc7e4c201933a6c6c1"
+    },
+    {
+      "path": "audio/interface-sounds/click_005.ogg",
+      "truth": "ui_click",
+      "sha256": "a3ee7ebb036bc3cdc218ae52bb27548c4f49bcf07505274f8b61b1af8236acc2"
+    },
+    {
+      "path": "audio/interface-sounds/select_001.ogg",
+      "truth": "ui_click",
+      "sha256": "aec0c31ea934a35936ae0d2ab8fac8123c93aa5647f935853a58dbaf90278b7a"
+    },
+    {
+      "path": "audio/interface-sounds/select_004.ogg",
+      "truth": "ui_click",
+      "sha256": "eb6cb435f3f2ab14f85f46a2bdd9073ec511d0f1f8d8c890c6636045703a5fd4"
+    },
+    {
+      "path": "audio/interface-sounds/toggle_002.ogg",
+      "truth": "ui_click",
+      "sha256": "1f564f5520cfa0764028ce245ad97599d3ece8f0ab504554c403af92ac72b900"
+    },
+    {
+      "path": "audio/sci-fi-sounds/laserLarge_003.ogg",
+      "truth": "laser",
+      "sha256": "3c7b3c9d856ee31fa1b92d29322f6ee472446627381595baeaba2af35c07135f"
+    },
+    {
+      "path": "audio/sci-fi-sounds/laserRetro_002.ogg",
+      "truth": "laser",
+      "sha256": "df6112dc4eba5444bc28a1c8b80f6ce942bb2696beb466ac8e736b2ebf3e15b9"
+    },
+    {
+      "path": "audio/sci-fi-sounds/laserRetro_004.ogg",
+      "truth": "laser",
+      "sha256": "e42c226741e73fa6f3a501835dcca8c6d51105ee039f5d0ee29e0a3e5450a635"
+    },
+    {
+      "path": "audio/sci-fi-sounds/laserSmall_001.ogg",
+      "truth": "laser",
+      "sha256": "ab87913aba9790a0c5fa173d086267ba521ad522fcad2252271db49988313cf5"
+    },
+    {
+      "path": "audio/sci-fi-sounds/laserSmall_003.ogg",
+      "truth": "laser",
+      "sha256": "cfa4391ca280933f567ce81c646b16f7cb2a090866eae674159a20f07641833c"
+    },
+    {
+      "path": "audio/sci-fi-sounds/explosionCrunch_002.ogg",
+      "truth": "explosion",
+      "sha256": "be2b8ddc62e4a24c91e2e77793de98549ce216faf2f323a917e7d6f34321ff97"
+    },
+    {
+      "path": "audio/sci-fi-sounds/explosionCrunch_003.ogg",
+      "truth": "explosion",
+      "sha256": "8c7197bb3a1c504690319c3abe0e62a5423ee246dd70caab57963d0b7aa8144f"
+    },
+    {
+      "path": "audio/sci-fi-sounds/explosionCrunch_004.ogg",
+      "truth": "explosion",
+      "sha256": "9c3a1c73cadf0de5d5a578b31a264f20b1ac7cb6ec9bbd34a203f58402ea5390"
+    },
+    {
+      "path": "audio/impact-sounds/impactMetal_heavy_000.ogg",
+      "truth": "metal_impact",
+      "sha256": "e07045693e4a2b3d165c424e3dab4c781d9ff8880a386880ac89a51315d7f831"
+    },
+    {
+      "path": "audio/impact-sounds/impactMetal_heavy_004.ogg",
+      "truth": "metal_impact",
+      "sha256": "6d65b463c0555dd5be16b8db6d2cbe23a94e07a4637779b8ad17d0db3e500a87"
+    },
+    {
+      "path": "audio/impact-sounds/impactMetal_light_000.ogg",
+      "truth": "metal_impact",
+      "sha256": "33b5e6e37c6e9d54e07bf5a89b12c76e879f40c1ea83cdd82714df1d6f9fec6d"
+    },
+    {
+      "path": "audio/impact-sounds/impactMetal_light_004.ogg",
+      "truth": "metal_impact",
+      "sha256": "9b1c35820fba507081261f19ab5f461f69a5e2627a7d91acdb73ca3cfc997979"
+    },
+    {
+      "path": "audio/impact-sounds/impactMetal_medium_001.ogg",
+      "truth": "metal_impact",
+      "sha256": "e8a9eaba7c4d27422e4eeb3e6c7100d5d7dc0f83e005efc98c960adcc5265337"
+    },
+    {
+      "path": "audio/impact-sounds/impactMetal_medium_004.ogg",
+      "truth": "metal_impact",
+      "sha256": "03e10f800199c7166208e41c11cf4acfac6cc265467f02357da71972bc967295"
+    },
+    {
+      "path": "audio/sci-fi-sounds/impactMetal_000.ogg",
+      "truth": "metal_impact",
+      "sha256": "956c6612a256aa1a67a2327fffe2454f6b1d82e4c1c2be28fd66916335d5b1d6"
+    },
+    {
+      "path": "audio/sci-fi-sounds/impactMetal_004.ogg",
+      "truth": "metal_impact",
+      "sha256": "0032710d1fc88c217946cd54492f275eb4363bb8025a4bc1b7ce08df7b3c60de"
+    },
+    {
+      "path": "audio/sci-fi-sounds/spaceEngineLarge_000.ogg",
+      "truth": "spaceship_engine",
+      "sha256": "885aeda16116b715be5e8fd03d0d77959761015e1ca5823fd3b53d4fd965107f"
+    },
+    {
+      "path": "audio/sci-fi-sounds/spaceEngineLarge_004.ogg",
+      "truth": "spaceship_engine",
+      "sha256": "1021ea050c664d021e4e847d92148fa6781bcf1fe573d94e91b6b18aea1c16ee"
+    },
+    {
+      "path": "audio/sci-fi-sounds/spaceEngineLow_000.ogg",
+      "truth": "spaceship_engine",
+      "sha256": "d7deee8d7217ce63aab802ad7365a59cacfd243392dc1bd03b0a9d454aa494df"
+    },
+    {
+      "path": "audio/sci-fi-sounds/spaceEngineSmall_000.ogg",
+      "truth": "spaceship_engine",
+      "sha256": "2bec8ff75d81f0c37a6b78bd63beea6c70375e49ee30b0bbe7f38d654d576831"
+    },
+    {
+      "path": "audio/sci-fi-sounds/spaceEngineSmall_004.ogg",
+      "truth": "spaceship_engine",
+      "sha256": "009ef3beadec605ab0e60cd64c73b6ca42590058e8491e72b4bc813ba0e3ab57"
+    }
+  ]
+}

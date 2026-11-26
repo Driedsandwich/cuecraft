@@ -1,0 +1,31 @@
+{
+  "tested_at_utc": "2026-11-26T07:51:10.304Z",
+  "browser": "Chromium 156.0.8078.4",
+  "application": "production_build",
+  "inference": "CLAP in a browser worker via WASM, without an inference server",
+  "audio": "evaluation/audio/rpg-audio/footstep04.ogg",
+  "first_run_ms": 18269,
+  "ranking": [
+    "Footsteps similarity 0.376",
+    "Door knock similarity 0.288",
+    "Cloth rustle similarity 0.135"
+  ],
+  "requests_failed": [],
+  "downloaded_manifest": {
+    "version": 1,
+    "cues": [
+      {
+        "event_id": "actor.step",
+        "sound_file": "footstep04.ogg",
+        "category": "footsteps",
+        "caption_short": "Footstep",
+        "caption_long": "Footsteps can be heard.",
+        "icon": "footsteps",
+        "duration_ms": 2000,
+        "direction_source": "none",
+        "confirmed_by_author": true,
+        "confidence": 0.37576005070440416
+      }
+    ]
+  }
+}

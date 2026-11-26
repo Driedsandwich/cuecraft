@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" data-palette="1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn game sounds into visual cues and playtest them with sound off.">
+  <title>CueCraft</title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const defaultPalette = root.dataset.palette;
+      const readPalette = () => {
+        const value = new URLSearchParams(location.search).get('palette');
+        return ['0', '1', '2', '3'].includes(value) ? value : defaultPalette;
+      };
+      root.dataset.palette = readPalette();
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const buttons = document.querySelectorAll('#palette-switcher button');
+        const applyPalette = palette => {
+          root.dataset.palette = palette;
+          for (const button of buttons) {
+            button.setAttribute('aria-pressed', String(button.value === palette));
+          }
+        };
+        applyPalette(readPalette());
+        window.addEventListener('popstate', () => applyPalette(readPalette()));
+
+        for (const button of buttons) {
+          button.addEventListener('click', () => {
+            const url = new URL(location.href);
+            url.searchParams.set('palette', button.value);
+            history.replaceState(history.state, '', url);
+            applyPalette(button.value);
+          });
+        }
+      });
+    })();
+  </script>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#playtest" aria-label="CueCraft home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        CueCraft
+      </a>
+      <nav class="nav" aria-label="Workspace">
+        <a href="#sounds" data-view="sounds">Sounds</a>
+        <a href="#events" data-view="events">Events</a>
+        <a href="#playtest" data-view="playtest" aria-current="page">Playtest</a>
+      </nav>
+      <a class="button primary add-sound" href="#add-sound"><span aria-hidden="true">＋</span> Add sound</a>
+    </div>
+  </header>
+  <div class="notice">
+    <div class="shell notice-inner">
+      <p class="privacy"><span class="privacy-mark" aria-hidden="true"></span>Runs in your browser. Sounds are not uploaded. No account, no cost.</p>
+      <p id="project-summary" class="project-summary"></p>
+    </div>
+  </div>
+
+  <main id="main" class="shell workspace" tabindex="-1">
+    <div class="workspace-main">
+      <div class="view-heading">
+        <div>
+          <h1 id="view-title">Door knock playtest</h1>
+          <p id="view-description">Find the knocking door with and without sound.</p>
+        </div>
+        <button id="export-manifest" class="button secondary" type="button"><span aria-hidden="true">↓</span> Export cue manifest</button>
+      </div>
+      <p id="export-status" class="feedback export-status" role="status"></p>
+
+      <section id="room" aria-labelledby="view-title">
+        <fieldset id="mode-controls" class="modes">
+          <legend class="sr-only">Playtest mode</legend>
+          <label><input type="radio" name="mode" value="sound"><span><i class="mode-icon audible" aria-hidden="true"></i>Sound on</span></label>
+          <label><input type="radio" name="mode" value="silent" checked><span><i class="mode-icon muted" aria-hidden="true"></i>Muted</span></label>
+          <label><input type="radio" name="mode" value="visual"><span><i class="mode-icon knock-icon" aria-hidden="true"><b></b><b></b><b></b></i>Muted + cues</span></label>
+        </fieldset>
+        <div class="room-stage">
+          <div id="doors" class="doors" role="group" aria-label="Doors">
+            <button type="button" data-door="left" aria-label="Door A, left" disabled><span>A</span><i class="knock-icon" aria-hidden="true"><b></b><b></b><b></b></i></button>
+            <button type="button" data-door="center" aria-label="Door B, center" disabled><span>B</span><i class="knock-icon" aria-hidden="true"><b></b><b></b><b></b></i></button>
+            <button type="button" data-door="right" aria-label="Door C, right" disabled><span>C</span><i class="knock-icon" aria-hidden="true"><b></b><b></b><b></b></i></button>
+          </div>
+          <p id="room-cue" class="room-cue" role="status" aria-atomic="true"></p>
+        </div>
+        <div class="room-controls">
+          <div class="room-actions">
+            <button id="start-trial" class="button primary" type="button"><span class="play-mark" aria-hidden="true"></span><span id="start-label">Play muted</span></button>
+            <button id="restart-trial" class="button secondary" type="button" disabled><span class="restart-icon" aria-hidden="true">↻</span> Restart</button>
+          </div>
+          <p id="room-status" class="room-status" role="status">Start: press Play muted</p>
+          <div class="room-timer"><span class="clock-icon" aria-hidden="true"></span><output id="time-left" aria-label="Time left" aria-live="off">15 s</output></div>
+        </div>
+        <section class="results" aria-labelledby="results-title">
+          <div class="results-heading">
+            <h2 id="results-title">Playtest results</h2>
+            <button id="export-trials" class="button text-button" type="button" disabled>↓ <span>Download trial log</span></button>
+          </div>
+          <p id="trial-summary" role="status">No playtest runs yet</p>
+          <div class="result-grid" id="result-grid">
+            <div class="result" data-result="sound"><h3>Sound on</h3></div>
+            <div class="result" data-result="silent"><h3>Muted</h3></div>
+            <div class="result" data-result="visual"><h3>Muted + cues</h3></div>
+          </div>
+        </section>
+      </section>
+
+      <section id="sounds" aria-labelledby="view-title" hidden>
+        <section class="panel sound-input" id="add-sound" aria-labelledby="add-title">
+          <h2 id="add-title">Add a sound</h2>
+          <form id="effect-form">
+            <label for="effect" class="field-label">Game effect</label>
+            <p class="field-help" id="effect-help">WAV, Ogg Vorbis, MP3 or M4A (AAC), up to 10 seconds and 5 MiB.</p>
+            <input id="effect" type="file" accept=".wav,.ogg,.oga,.mp3,.m4a" aria-describedby="effect-help" required>
+            <label class="license"><input id="licensed-effect" type="checkbox" required><span>I have permission to use this game effect. It contains no voice or everyday recording.</span></label>
+            <button id="classify" class="button primary" type="submit">Classify in browser</button>
+          </form>
+          <p id="classification-status" role="status" class="feedback"></p>
+        </section>
+
+        <section class="panel library" aria-labelledby="library-title">
+          <h2 id="library-title">Sound library</h2>
+          <ul id="sound-list" class="sound-list"></ul>
+        </section>
+
+        <form id="review-form" class="panel review" hidden>
+          <h2>Review cue</h2>
+          <p class="field-help">Edit the suggestion and assign it to a game event.</p>
+          <div class="fields">
+            <label>Category <select id="review-category"></select></label>
+            <label>Event ID <input id="event-id" required maxlength="128" autocomplete="off" placeholder="e.g. actor.step" list="event-options"><datalist id="event-options"></datalist></label>
+            <label>Short caption <input id="caption-short" required maxlength="64"></label>
+            <label>Long caption <input id="caption-long" required maxlength="240"></label>
+            <label>Icon name <input id="icon" required pattern="[a-z][a-z0-9\-]{0,63}"></label>
+            <label>Display seconds <input id="duration" type="number" required min="0.25" max="10" step="0.001"></label>
+            <label>Direction <select id="direction-source">
+              <option value="none">None</option>
+              <option value="game_coordinates">From game coordinates</option>
+            </select></label>
+          </div>
+          <button class="button primary" type="submit">Confirm and assign cue</button>
+        </form>
+        <p id="review-status" class="feedback" role="status"></p>
+        <section class="panel" id="confirmed-panel" aria-labelledby="confirmed-title" hidden>
+          <h2 id="confirmed-title">Confirmed cues</h2>
+          <ul id="confirmed-cues" class="confirmed-list"></ul>
+        </section>
+      </section>
+
+      <section id="events" aria-labelledby="view-title" hidden>
+        <div class="panel event-panel">
+          <div class="panel-heading">
+            <h2>Event assignments</h2>
+            <span id="missing-count" class="status-chip unknown"></span>
+          </div>
+          <table class="event-table">
+            <caption class="sr-only">Project events and their cue assignments</caption>
+            <thead><tr><th scope="col">Event ID</th><th scope="col">Assigned cue</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+            <tbody id="event-rows"></tbody>
+          </table>
+          <p id="events-empty" class="field-help" hidden>Add your game’s event IDs to check their cue coverage.</p>
+        </div>
+        <section class="panel event-editor">
+          <h2><label for="required-events">Required event IDs</label></h2>
+          <p id="events-help" class="field-help">Enter one ID per line. CueCraft checks this list before exporting the project manifest.</p>
+          <textarea id="required-events" rows="4" spellcheck="false" aria-describedby="events-help">door.knock</textarea>
+        </section>
+      </section>
+    </div>
+
+    <aside class="sidebar" aria-labelledby="detail-title">
+      <h2 id="detail-title">Sound cue details</h2>
+      <div id="playtest-details">
+        <p class="detail-kicker">Bundled playtest cue</p>
+        <dl class="details-list">
+          <div><dt>Sound</dt><dd id="room-filename" class="mono"></dd></div>
+          <div><dt>Event</dt><dd id="room-event" class="mono"></dd></div>
+          <div><dt>AI candidates</dt><dd id="room-candidates"><a href="#sounds" id="room-sound-link">Classify the room sound</a></dd></div>
+          <div><dt>Cue</dt><dd id="room-caption"></dd></div>
+          <div><dt>Icon</dt><dd class="icon-detail"><i class="knock-icon" aria-hidden="true"><b></b><b></b><b></b></i><span id="room-icon"></span></dd></div>
+          <div><dt>Duration</dt><dd id="room-duration" class="mono"></dd></div>
+          <div><dt>Status</dt><dd><span class="status-chip confirmed"><span aria-hidden="true">✓</span> Confirmed</span></dd></div>
+        </dl>
+        <a class="sidebar-link" href="#events"><span id="room-event-gaps"></span><span aria-hidden="true">↗</span></a>
+      </div>
+
+      <div id="sounds-details" hidden>
+        <p id="selected-sound" class="detail-kicker mono"></p>
+        <audio id="effect-preview" controls preload="none" aria-label="Preview the selected game effect" hidden></audio>
+        <div class="candidate-panel">
+          <h3>AI candidates <span>(top 3)</span></h3>
+          <p class="field-help">CLAP cosine similarity</p>
+          <p id="ranking-empty" class="field-help"></p>
+          <ol id="ranking" class="ranking"></ol>
+          <p class="confirm-note">AI suggests. You confirm.</p>
+        </div>
+        <dl class="details-list sound-properties">
+          <div><dt>Cue</dt><dd id="selected-cue"></dd></div>
+          <div><dt>Icon</dt><dd id="selected-icon" class="mono"></dd></div>
+          <div><dt>Duration</dt><dd id="selected-duration" class="mono"></dd></div>
+          <div><dt>Status</dt><dd id="selected-state"></dd></div>
+        </dl>
+        <button id="classify-sample" type="button" class="button secondary" hidden>Classify sample</button>
+        <button id="review-again" type="button" class="button secondary" hidden>Review another cue</button>
+      </div>
+
+      <div id="events-details" hidden>
+        <p class="detail-kicker">Project manifest</p>
+        <p id="events-coverage" class="coverage"></p>
+        <p class="field-help">Each required event needs a confirmed cue before the project manifest can be exported.</p>
+        <ul class="status-key">
+          <li><span class="status-chip confirmed"><span aria-hidden="true">✓</span> Confirmed</span><span>Ready for export</span></li>
+          <li><span class="status-chip unconfirmed"><span aria-hidden="true">○</span> Unconfirmed</span><span>Needs author review</span></li>
+          <li><span class="status-chip unknown"><span aria-hidden="true">?</span> Unknown</span><span>Below the similarity threshold</span></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <h2>For game-dev agents</h2>
+        <p>Draft cues and validate manifests through the local HTTP or MCP tools.</p>
+      </div>
+      <ul class="developer-tools" aria-label="Local interfaces">
+        <li><code>POST /cue-drafts</code></li>
+        <li><code>POST /cue-manifest/validate</code></li>
+        <li><code>MCP</code></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="palette-switcher" id="palette-switcher" role="group" aria-labelledby="palette-label" aria-describedby="palette-help">
+    <span id="palette-label">Palette:</span>
+    <button type="button" value="1" aria-pressed="true">1</button><span aria-hidden="true">/</span>
+    <button type="button" value="2" aria-pressed="false">2</button><span aria-hidden="true">/</span>
+    <button type="button" value="3" aria-pressed="false">3</button><span aria-hidden="true">/</span>
+    <button type="button" value="0" aria-pressed="false">0 (grayscale)</button>
+    <span id="palette-help">Color options for review</span>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
