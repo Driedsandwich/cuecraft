@@ -159,3 +159,20 @@ Started at 2026-11-27 05:28:37 JST from the attached repository snapshot.
 | 06:04 | Passed core (4), Node model (1), transports (2), Chromium browser (2), responsive UI (4), static Chromium (1), room-load (12), and third-party notices (2). |
 | 06:09 | Ran the static suite with `CUECRAFT_TEST_WEBKIT=1`: Chromium passed; WebKit was not skipped, but its test timed out after 200 seconds while the WebKit page remained unresponsive (1 passed, 1 cancelled, 0 skipped). The test log has no last-operation trace. WebKit import/playtest using the Chromium-exported manifest remains unverified because the round trip did not complete. |
 | 06:10 | Rechecked the room-load fixture SHA-256 manifest. No application source files were changed. |
+
+## Deployment preparation
+
+Started at 2026-11-28 17:01 JST.
+
+| Time (JST) | Result |
+| --- | --- |
+| 17:02 | Recorded every computed root CSS custom property before changes and confirmed the production palette values. |
+| 17:05 | Removed the palette selector and URL handler, kept palette 0 as the root base, and added fixed-color regression checks. The intentional broken-link check failed as expected. |
+| 17:08 | Passed the core, Node model, transport, and production browser suites. |
+| 17:10 | Passed the responsive UI contrast checks at 1440, 900, and 390 px (minimum 5.48:1), then passed the deep-path Chromium static test. |
+| 17:11 | Passed all eight room-load fixtures, the authored round trip, and the third-party notice suite. |
+| 17:13 | Passed the deep-path WebKit static test and the WebKit room-load round trip after preparing its runtime libraries. |
+| 17:15 | Captured six Chromium viewports at 1280×800 and 390×844; none had horizontal overflow. Confirmed the shipped component list matches the baseline. |
+| 17:18 | Rebuilt the distribution, repeated the final UI and static checks, confirmed all fixture hashes, and verified the manual Pages workflow install step. |
+| 17:25 | Confirmed the complete source diff excludes the fixed fixtures, checked the documentation links in the packaged Git tree, and saved the final output manifest and checksum results. |
+| 17:29 | Re-ran Chromium room-load against the final build: all twelve checks passed, including the fixed fixture set. |

@@ -91,7 +91,7 @@ async function verifyPlaytest(page, url) {
       return result;
     };
   });
-  await page.goto(url);
+  await page.goto(url + '?palette=2');
   assert.equal(await page.title(), 'CueCraft');
   await page.getByRole('heading', { name: 'Door knock playtest' }).waitFor();
   assert.equal(await page.locator('#trial-summary').textContent(), 'No playtest runs yet');
@@ -99,19 +99,15 @@ async function verifyPlaytest(page, url) {
   assert.equal(await page.locator('#room-event-gaps').textContent(), '1 unassigned event');
   assert.match(await page.locator('#playtest-details').textContent(), /Confirmed/);
   assert.equal(await page.locator('#room-filename').textContent(), roomAudio.split('/').at(-1));
-  assert.equal(await page.locator('#palette-help').textContent(), 'Color options for review');
   const root = page.locator('html');
   assert.equal(await root.getAttribute('data-palette'), '1');
-  const palettes = {};
-  for (const [palette, accent] of [['2', '#5BD8F0'], ['3', '#111111'], ['1', '#FFC757']]) {
-    const button = page.locator(`#palette-switcher button[value="${palette}"]`);
-    await button.click();
-    assert.equal(await button.getAttribute('aria-pressed'), 'true');
-    assert.equal(await root.getAttribute('data-palette'), palette);
-    assert.equal(new URL(page.url()).searchParams.get('palette'), palette);
-    palettes[palette] = await root.evaluate(element => getComputedStyle(element).getPropertyValue('--accent').trim());
-    assert.equal(palettes[palette].toUpperCase(), accent);
-  }
+  assert.equal(await page.locator('#palette-switcher').count(), 0);
+  const palettes = await root.evaluate(element => {
+    const style = getComputedStyle(element);
+    return Object.fromEntries(['background', 'surface', 'surface-strong', 'border', 'text', 'text-muted', 'accent', 'on-accent', 'success', 'on-success', 'danger', 'on-danger', 'warning', 'on-warning', 'focus', 'decision-1', 'decision-2', 'decision-3', 'control', 'control-hover', 'on-control', 'result-strong', 'on-result-strong', 'room-ink', 'room-line', 'cue-keyline']
+      .map(name => [name, style.getPropertyValue('--' + name).trim()]));
+  });
+  assert.deepEqual(palettes, { background: '#F8F4EB', surface: '#EFE9DC', 'surface-strong': '#DFD7C7', border: '#A9A294', text: '#25211C', 'text-muted': '#514A3F', accent: '#FFC757', 'on-accent': '#261803', success: '#2D583A', 'on-success': '#FFFFFF', danger: '#8D3028', 'on-danger': '#FFFFFF', warning: '#525521', 'on-warning': '#FFFFFF', focus: '#645A4B', 'decision-1': '#0E2A57', 'decision-2': '#724B86', 'decision-3': '#74716A', control: '#39342B', 'control-hover': '#51483A', 'on-control': '#FFFCF2', 'result-strong': '#201D19', 'on-result-strong': '#FFFCF2', 'room-ink': '#151515', 'room-line': '#FFFFFF', 'cue-keyline': '#151515' });
 
   for (const [mode, choice] of [['sound', 'center'], ['silent', 'left'], ['visual', 'center']]) {
     await page.locator(`input[name="mode"][value="${mode}"] + span`).click();

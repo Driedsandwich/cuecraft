@@ -11,9 +11,13 @@ ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci
 npm run dev
 ```
 
+## Try it
+
+{PAGES_URL}
+
 Open the local URL that Vite prints. **Playtest** is the landing view. Press **Play muted** to start the room or select a different mode above the doors.
 
-Use the **Palette** switcher at the lower right to try 1 (Doorway amber, the default), 2 (Oscilloscope cyan), 3 (Burned-in captions), or 0 (the original grayscale). Switches preserve the current view and session. Add `?palette=2` before a view fragment, as in `/?palette=2#sounds`, to open a specific palette. See [the palette design report](PALETTE_DESIGN.md).
+CueCraft uses the Doorway amber palette. See [DESIGN.md](DESIGN.md) for its colors and accessibility cues.
 
 - Use **Add sound** or **Sounds** to choose an authorized local WAV, Ogg Vorbis, MP3 or M4A (AAC) effect. Run **Classify in browser**, then compare the three CLAP cosine similarities. Preview the clip, choose a candidate, edit the display text, enter an event ID and choose **Confirm and assign cue**.
 - Enter the game's required event IDs in **Events**, one per line. This view shows each assignment and any missing cues. Use **Export cue manifest** to download the JSON after all required events have a confirmed cue.
@@ -109,12 +113,12 @@ The evaluator writes `evaluation/results.json` by default. To keep the included 
 
 The responsive UI test serves the production build under `/cuecraft/` and exercises the actual browser worker, manual confirmation, manifest downloads, event gaps, unreadable audio and one completed trial per mode at 1440, 900 and 390 px. To reproduce the 1440 and 900 px PNGs, run `CUECRAFT_SCREENSHOTS=../screenshots npm run test:ui`. The screenshot test fixes the room's random door choice and performs real timed door selections. The count in each PNG comes from those selections. The first PNG in each set is taken before any playtest runs.
 
-The static distribution test uses Python 3's `http.server` under `/a/b/c/` and checks the file size limit, palette switches, all three playtest modes, CDN and model requests, and classification after a simulated CDN failure. Run `npx playwright install webkit` and `CUECRAFT_TEST_WEBKIT=1 npm run test:static` to also verify the three modes, MP3 classification, and the Ogg decoding message in headless WebKit.
+The static distribution test uses Python 3's `http.server` under `/a/b/c/` and checks the file size limit, the fixed Doorway amber palette, absence of palette controls, all three playtest modes, CDN and model requests, and classification after a simulated CDN failure. Run `npx playwright install webkit` and `CUECRAFT_TEST_WEBKIT=1 npm run test:static` to also verify the three modes, MP3 classification, and the Ogg decoding message in headless WebKit.
 
 ## Assets, dependencies and limits
 
 Browser classification requires access to the jsDelivr CDN and public Hugging Face model downloads. CueCraft processes the audio locally without uploading it.
-The production build includes [third-party notices](dist/THIRD_PARTY_NOTICES.txt) for the shipped code and sound assets and identifies the runtime downloads.
+`npm run build` writes `dist/THIRD_PARTY_NOTICES.txt` with notices for the shipped code and sound assets and identifies runtime downloads.
 
 CueCraft uses the quantized ONNX conversion `Xenova/clap-htsat-unfused`. The conversion's README declares `base_model: laion/clap-htsat-unfused`, and the original Hugging Face model card declares `license: apache-2.0`. [Pinned Xenova README](https://huggingface.co/Xenova/clap-htsat-unfused/blob/c28f2883575e590e04d3146ff0713c2448d691ba/README.md) · [LAION model card](https://huggingface.co/laion/clap-htsat-unfused)
 

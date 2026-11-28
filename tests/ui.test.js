@@ -20,16 +20,16 @@ async function checkLayout(page) {
   else assert.ok(bounds.sidebar.top > bounds.title.bottom);
 }
 
-async function checkGrayscaleContrast(page) {
+async function checkPaletteContrast(page) {
   const pairs = await page.evaluate(() => {
     const palette = getComputedStyle(document.documentElement);
     const luminance = name => {
       const hex = palette.getPropertyValue('--' + name).trim();
       if (!/^#[0-9a-f]{6}$/i.test(hex)) throw new Error('Expected a six-digit palette value for ' + name);
       const channels = hex.slice(1).match(/../g);
-      if (!channels.every(channel => channel === channels[0])) throw new Error('Expected a gray palette value for ' + name);
-      const gray = Number.parseInt(channels[0], 16) / 255;
-      return gray <= 0.04045 ? gray / 12.92 : ((gray + 0.055) / 1.055) ** 2.4;
+      const [red, green, blue] = channels.map(channel => Number.parseInt(channel, 16) / 255);
+      const linear = value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+      return 0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue);
     };
     return [
       ['text', 'background'], ['text-muted', 'background'], ['text', 'surface'], ['text-muted', 'surface'],
@@ -81,7 +81,7 @@ test('CueCraft authoring and three finished trials through the responsive UI', {
       const choose = name => page.getByRole('button', { name, exact: true }).click();
 
       try {
-        await page.goto(origin + '/');
+        await page.goto(origin + '/?palette=2');
         await page.getByRole('heading', { name: 'Door knock playtest' }).waitFor();
         assert.equal(await page.locator('#trial-summary').textContent(), 'No playtest runs yet');
         assert.equal(await page.locator('#room-status').textContent(), 'Start: press Play muted');
@@ -101,12 +101,9 @@ test('CueCraft authoring and three finished trials through the responsive UI', {
         await checkLayout(page);
         await capture('01-start');
         if (width === widths[0]) {
-          const palette = page.getByRole('group', { name: 'Palette:' });
-          assert.equal(await palette.getByRole('button', { name: '1', exact: true }).getAttribute('aria-pressed'), 'true');
-          await palette.getByRole('button', { name: '0 (grayscale)', exact: true }).click();
-          assert.equal(new URL(page.url()).searchParams.get('palette'), '0');
-          t.diagnostic(`Minimum original grayscale text contrast: ${await checkGrayscaleContrast(page)}:1`);
-          await palette.getByRole('button', { name: '1', exact: true }).click();
+          assert.equal(await page.locator('html').getAttribute('data-palette'), '1');
+          assert.equal(await page.locator('#palette-switcher').count(), 0);
+          t.diagnostic(`Minimum Doorway amber text contrast: ${await checkPaletteContrast(page)}:1`);
         }
 
         await page.getByRole('link', { name: 'Add sound' }).click();

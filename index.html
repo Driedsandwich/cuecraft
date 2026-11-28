@@ -5,38 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Turn game sounds into visual cues and playtest them with sound off.">
   <title>CueCraft</title>
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const defaultPalette = root.dataset.palette;
-      const readPalette = () => {
-        const value = new URLSearchParams(location.search).get('palette');
-        return ['0', '1', '2', '3'].includes(value) ? value : defaultPalette;
-      };
-      root.dataset.palette = readPalette();
-
-      document.addEventListener('DOMContentLoaded', () => {
-        const buttons = document.querySelectorAll('#palette-switcher button');
-        const applyPalette = palette => {
-          root.dataset.palette = palette;
-          for (const button of buttons) {
-            button.setAttribute('aria-pressed', String(button.value === palette));
-          }
-        };
-        applyPalette(readPalette());
-        window.addEventListener('popstate', () => applyPalette(readPalette()));
-
-        for (const button of buttons) {
-          button.addEventListener('click', () => {
-            const url = new URL(location.href);
-            url.searchParams.set('palette', button.value);
-            history.replaceState(history.state, '', url);
-            applyPalette(button.value);
-          });
-        }
-      });
-    })();
-  </script>
   <link rel="stylesheet" href="./src/style.css">
 </head>
 <body>
@@ -248,14 +216,6 @@
       </ul>
     </div>
   </footer>
-  <div class="palette-switcher" id="palette-switcher" role="group" aria-labelledby="palette-label" aria-describedby="palette-help">
-    <span id="palette-label">Palette:</span>
-    <button type="button" value="1" aria-pressed="true">1</button><span aria-hidden="true">/</span>
-    <button type="button" value="2" aria-pressed="false">2</button><span aria-hidden="true">/</span>
-    <button type="button" value="3" aria-pressed="false">3</button><span aria-hidden="true">/</span>
-    <button type="button" value="0" aria-pressed="false">0 (grayscale)</button>
-    <span id="palette-help">Color options for review</span>
-  </div>
   <script type="module" src="./src/main.js"></script>
 </body>
 </html>
