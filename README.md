@@ -1,19 +1,34 @@
 # CueCraft
 
-CueCraft helps game authors turn short sound effects into visible cues. CLAP proposes three sound categories. Each category provides an editable English caption, a longer caption, an icon ID and a display time. An author reviews a suggestion, assigns it to a game event and confirms it before export. The three-door room runs the same task with sound, without sound, and with a visible cue in silence.
+Short game sounds can carry gameplay information that players who are deaf or hard of hearing, or who play muted, may miss. CueCraft helps game authors turn short sound effects into visible cues. CLAP, an audio-text model, proposes three sound categories. Each category provides an editable English caption, a longer caption, an icon ID and a display time. An author reviews a suggestion, assigns it to a game event and confirms it before export. The three-door room runs the same task with sound, without sound, and with a visible cue in silence.
+
+- Live app: {PAGES_URL}
+- Video: {VIDEO_URL}
+
+![CueCraft Playtest view with three doors, mode buttons and the sound cue details panel](docs/playtest.png)
+
+## Try it
+
+1. Open **Playtest**, press **Play muted** and pick the door that knocked. Switch to **Muted + cues** and try again.
+2. Open **Sounds**, select a bundled clip and use **Classify sample**, or add your own short effect. Compare the three suggestions, edit the caption and confirm the cue.
+3. Enter your game's required event IDs in **Events**, export the cue manifest, and load it back into Playtest with **Load cue manifest**.
+
+The first classification downloads about 183 MB of model and runtime files.
+
+## Measured and not tested
+
+- Measured: on 35 sound effects from one asset maker, the top-ranked category was correct for 21 and one of the top three for 32 ([results](evaluation/RESULTS.md)).
+- Not tested: no deaf or hard-of-hearing players have used CueCraft, and authoring time has not been measured.
+- Not verified: Safari on physical devices and Windows shells.
 
 ## Run locally
 
-Use Node.js 22.13 or newer with npm. In a POSIX shell, run these commands from this directory.
+Use Node.js 22.13 or newer with npm. In a POSIX shell, run these commands from this directory. `ONNXRUNTIME_NODE_INSTALL_CUDA=skip` skips the optional CUDA binaries of `onnxruntime-node`, which CueCraft does not use. Windows shells have not been tested.
 
 ```sh
 ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci
 npm run dev
 ```
-
-## Try it
-
-{PAGES_URL}
 
 Open the local URL that Vite prints. **Playtest** is the landing view. Press **Play muted** to start the room or select a different mode above the doors.
 
