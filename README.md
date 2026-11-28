@@ -11,7 +11,7 @@ Short game sounds can carry gameplay information that players who are deaf or ha
 
 1. Open **Playtest**, press **Play muted** and pick the door that knocked. Switch to **Muted + cues** and try again.
 2. Open **Sounds**, select a bundled clip and use **Classify sample**, or add your own short effect. Compare the three suggestions, edit the caption and confirm the cue.
-3. Enter your game's required event IDs in **Events**, export the cue manifest, and load it back into Playtest with **Load cue manifest**.
+3. Enter your game's required event IDs in **Events** and export the cue manifest. If it includes a `door.knock` cue, load it back into Playtest with **Load cue manifest**.
 
 The first classification downloads about 183 MB of model and runtime files.
 
