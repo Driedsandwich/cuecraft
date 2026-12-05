@@ -2,8 +2,7 @@
 
 Short game sounds can carry gameplay information that players who are deaf or hard of hearing, or who play muted, may miss. CueCraft helps game authors turn short sound effects into visible cues. CLAP, an audio-text model, proposes three sound categories. Each category provides an editable English caption, a longer caption, an icon ID and a display time. An author reviews a suggestion, assigns it to a game event and confirms it before export. The three-door room runs the same task with sound, without sound, and with a visible cue in silence.
 
-- Live app: {PAGES_URL}
-- Video: {VIDEO_URL}
+- Live app: https://driedsandwich.github.io/cuecraft/
 
 ![CueCraft Playtest view with three doors, mode buttons and the sound cue details panel](docs/playtest.png)
 
@@ -15,15 +14,15 @@ Short game sounds can carry gameplay information that players who are deaf or ha
 
 The first classification downloads about 183 MB of model and runtime files.
 
-## Measured and not tested
+## What has been measured
 
-- Measured: on 35 sound effects from one asset maker, the top-ranked category was correct for 21 and one of the top three for 32 ([results](evaluation/RESULTS.md)).
-- Not tested: no deaf or hard-of-hearing players have used CueCraft, and authoring time has not been measured.
-- Not verified: Safari on physical devices and Windows shells.
+- On 35 sound effects from one asset maker, the top-ranked category was correct for 21 and one of the top three for 32 ([results](evaluation/RESULTS.md)).
+- The built app passes automated checks in headless Chromium and Playwright's WebKit build on macOS and Linux.
+- Next: playtests with deaf and hard-of-hearing players and players who play muted, a measure of authoring time, and Safari on physical devices.
 
 ## Run locally
 
-Use Node.js 22.13 or newer with npm. In a POSIX shell, run these commands from this directory. `ONNXRUNTIME_NODE_INSTALL_CUDA=skip` skips the optional CUDA binaries of `onnxruntime-node`, which CueCraft does not use. Windows shells have not been tested.
+Use Node.js 22.13 or newer with npm. In a POSIX shell (macOS or Linux), run these commands from this directory. `ONNXRUNTIME_NODE_INSTALL_CUDA=skip` skips the optional CUDA binaries of `onnxruntime-node`, which CueCraft does not use.
 
 ```sh
 ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci
@@ -166,4 +165,4 @@ The table was generated from the direct runtime and development entries in `pack
 | `playwright` | Development | 1.61.0 | Apache-2.0 | Headless browser verification |
 | `vite` | Development | 7.3.1 | MIT | Local development server and browser build |
 
-CueCraft is for short, isolated game effects with confirmed permission. Long or mixed tracks are outside its scope. It accepts no microphone input. Keep voice and everyday-life recordings outside the tool. The small benchmark uses labels from asset names, and metal impacts are frequently confused with UI clicks. Browser verification covers headless Chromium and Playwright's WebKit build on Linux and macOS; Safari on physical devices has not been verified. Scores for the same sound can differ by browser engine and machine, and the order below the top-ranked category can change, so listen and check the top suggestions in your own environment. No players with relevant lived experience have validated the tool or the comparison.
+CueCraft is for short, isolated game effects with confirmed permission. Long or mixed tracks are outside its scope. It accepts no microphone input. Keep voice and everyday-life recordings outside the tool. The small benchmark uses labels from asset names, and metal impacts are frequently confused with UI clicks. Browser verification covers headless Chromium and Playwright's WebKit build on Linux and macOS; Safari on physical devices and Windows shells are the next environments to check. Scores for the same sound can differ by browser engine and machine, and the order below the top-ranked category can change, so listen and check the top suggestions in your own environment. Playtests with deaf and hard-of-hearing players, and players who play muted, are the next step for validating the tool and the room comparison.
