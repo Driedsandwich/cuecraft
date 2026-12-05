@@ -1,6 +1,6 @@
 # Doorway amber
 
-CueCraft uses one palette. Warm plaster and timber tones keep the workspace quiet; a small amber cue marks the active door and caption. The completed result uses a dark band so its counts remain distinct from the in-room cue.
+CueCraft uses one palette. Neutral grey walls and dark timber controls keep the workspace quiet; a small amber cue marks the active door and caption. The completed result uses a dark band so its counts remain distinct from the in-room cue.
 
 ## Color roles and lightness
 
@@ -8,12 +8,12 @@ Hex values are the implemented CSS colors. CIELAB L* uses the D65 sRGB white poi
 
 | Role | Hex | L* |
 | --- | --- | ---: |
-| Background | `#F8F4EB` | 96.27 |
-| Surface | `#EFE9DC` | 92.48 |
-| Strong surface | `#DFD7C7` | 86.21 |
-| Border | `#A9A294` | 66.83 |
-| Text | `#25211C` | 13.01 |
-| Muted text | `#514A3F` | 31.82 |
+| Background | `#F4F4F4` | 96.19 |
+| Surface | `#E9E9E9` | 92.35 |
+| Strong surface | `#D8D8D8` | 86.34 |
+| Border | `#A3A3A3` | 66.99 |
+| Text | `#222222` | 13.23 |
+| Muted text | `#4B4B4B` | 31.89 |
 | Accent | `#FFC757` | 83.33 |
 | Text on accent | `#261803` | 9.58 |
 | Confirmed state | `#2D583A` | 33.65 |
@@ -28,9 +28,9 @@ Hex values are the implemented CSS colors. CIELAB L* uses the D65 sRGB white poi
 | Not yet played marker | `#74716A` | 47.71 |
 | Control | `#39342B` | 21.95 |
 | Control hover | `#51483A` | 31.09 |
-| Text on control | `#FFFCF2` | 98.94 |
+| Text on control | `#FCFCFC` | 98.96 |
 | Completed result band | `#201D19` | 10.96 |
-| Text on result band | `#FFFCF2` | 98.94 |
+| Text on result band | `#FCFCFC` | 98.96 |
 | Door outline | `#151515` | 6.77 |
 | Light door outline | `#FFFFFF` | 100.00 |
 | Cue keyline | `#151515` | 6.77 |
@@ -39,13 +39,13 @@ The six-step workspace ladder is ordered by lightness; each ΔL* is the absolute
 
 | Step | Hex | L* / ΔL* |
 | --- | --- | ---: |
-| Background | `#F8F4EB` | 96.27 / — |
-| Surface | `#EFE9DC` | 92.48 / 3.78 |
-| Strong surface | `#DFD7C7` | 86.21 / 6.27 |
-| Border | `#A9A294` | 66.83 / 19.38 |
-| Muted text | `#514A3F` | 31.82 / 35.01 |
-| Text | `#25211C` | 13.01 / 18.81 |
-| Completed band / text | `#201D19` / `#FFFCF2` | 10.96 / 98.94 |
+| Background | `#F4F4F4` | 96.19 / — |
+| Surface | `#E9E9E9` | 92.35 / 3.84 |
+| Strong surface | `#D8D8D8` | 86.34 / 6.01 |
+| Border | `#A3A3A3` | 66.99 / 19.35 |
+| Muted text | `#4B4B4B` | 31.89 / 35.10 |
+| Text | `#222222` | 13.23 / 18.66 |
+| Completed band / text | `#201D19` / `#FCFCFC` | 10.96 / 98.96 |
 
 ## Where accent appears
 

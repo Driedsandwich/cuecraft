@@ -44,12 +44,12 @@
 
 /* 1 — Doorway amber */
 :root[data-palette="1"], :root[data-theme="cuecraft-1"] {
-  --background: #F8F4EB;
-  --surface: #EFE9DC;
-  --surface-strong: #DFD7C7;
-  --border: #A9A294;
-  --text: #25211C;
-  --text-muted: #514A3F;
+  --background: #F4F4F4;
+  --surface: #E9E9E9;
+  --surface-strong: #D8D8D8;
+  --border: #A3A3A3;
+  --text: #222222;
+  --text-muted: #4B4B4B;
   --accent: #FFC757;
   --on-accent: #261803;
   --success: #2D583A;
@@ -64,9 +64,9 @@
   --decision-3: #74716A;
   --control: #39342B;
   --control-hover: #51483A;
-  --on-control: #FFFCF2;
+  --on-control: #FCFCFC;
   --result-strong: #201D19;
-  --on-result-strong: #FFFCF2;
+  --on-result-strong: #FCFCFC;
   --room-ink: #151515;
   --room-line: #FFFFFF;
   --cue-keyline: #151515;
