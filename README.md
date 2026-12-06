@@ -3,7 +3,7 @@
 Short game sounds can carry gameplay information that players who are deaf or hard of hearing, or who play muted, may miss. CueCraft helps game authors turn short sound effects into visible cues. CLAP, an audio-text model, proposes three sound categories. Each category provides an editable English caption, a longer caption, an icon ID and a display time. An author reviews a suggestion, assigns it to a game event and confirms it before export. The three-door room runs the same task with sound, without sound, and with a visible cue in silence.
 
 - Live app: https://driedsandwich.github.io/cuecraft/
-- Demo video (3 min 19 s, captions only): https://youtu.be/SoL5fbXH27M
+- Demo video (3 min 19 s, captions only): https://youtu.be/7sVPLoa6WVI
 
 ![CueCraft Playtest view with three doors, mode buttons and the sound cue details panel](docs/playtest.png)
 
